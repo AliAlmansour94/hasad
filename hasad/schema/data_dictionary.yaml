@@ -1,10 +1,10 @@
 # حصاد: قاموس البيانات
-# المرجع: docs/SPEC_v0.4.md الأقسام ٤ و٥. القالب يُولَّد من هذا الملف (المرحلة ٣)، والمحرك يقرؤه (المرحلة ٤).
+# المرجع: docs/SPEC_v0.5.md الأقسام ٤ و٥. القالب يُولَّد من هذا الملف (المرحلة ٣)، والمحرك يقرؤه (المرحلة ٤).
 # legal_ref يشير إلى معرّف في legal_registry.yaml. related_rules تشير إلى معرّفات القسم ٦ من الوثيقة (تُبنى في المرحلة ٢).
 
 schema_version: "0.1.0"
 template_version: "0.1.0"
-spec_version: "v0.4"
+spec_version: "v0.5"
 registry_file: legal_registry.yaml
 
 # ─────────────────────────────────────────────── التعدادات
@@ -55,7 +55,7 @@ enums:
     ANY: كل الأدوار
 
 # ─────────────────────────────────────────────── الأنواع
-# pii_scan: هل يطبق عليه نمط PII-001 (٦.٦). person_name مستثنى من النمط ومحكوم بالتصنيف.
+# pii_scan: هل يطبق عليه نمطا PII-001 وPII-001b (٦.٦). person_name مستثنى من النمط ومحكوم بالتصنيف.
 types:
   text:           {excel: string,  pii_scan: true}
   long_text:      {excel: string,  pii_scan: true}
@@ -403,6 +403,7 @@ decisions:
       باقي الحقول: الامتلاء = available، والفراغ = لم يُقدَّم. السبب: بنود م٤٣ لا تقبل إلا available (٥.٢)،
       والحقول النصية لا تدخل الحساب (٤.٣.١)، وعمود حالة لكل خلية يضاعف أعمدة القالب بلا أثر.
     needs_approval: true
+    approved: {by: علي, date: "2026-12-12", where: "hasad#1"}
   - id: D-04
     title_ar: إدخال التاريخ الهجري
     text_ar: >-
@@ -417,6 +418,7 @@ decisions:
       النتيجة: ترخيص في ١ يوليو ← المدة الباقية ستة أشهر بالضبط ← تنتهي في ديسمبر نفسه.
       ترخيص في ٢ يوليو ← أقل من ستة أشهر ← تمتد لديسمبر التالي. وهما حالتا الاختبار الحدّيتان.
     needs_approval: true
+    approved: {by: علي, date: "2026-12-12", where: "hasad#1"}
   - id: D-06
     title_ar: السنوات المالية المطلوب إدخالها
     text_ar: >-
@@ -430,6 +432,7 @@ decisions:
       تاريخ نفاذ ل م١١٥/١ بصيغتها الحالية غير متحقق منه. المقترح: تُطبق إذا كان ORG_LICENSE_DATE ≥ 2026-02-06
       (نشر النسخة الحالية في أم القرى)، وقبل ذلك not_applicable بسبب صريح. أضيق من الحقيقة غالبًا، لكنه لا يدّعي ما لم يُقرأ.
     needs_approval: true
+    approved: {by: علي, date: "2026-12-12", where: "hasad#1"}
   - id: D-08
     title_ar: دمج اجتماعات المجلس واللجان
     text_ar: >-
@@ -455,6 +458,7 @@ decisions:
       حُذفت ORG_FINANCIAL_YEAR_START/END وORG_REPORT_PERIOD_START/END وFIN_PERIOD_START/END. كانت تكرر بداية السنة ونهايتها في
       ثلاثة مواضع (أثر من مسار الملفات المتعددة المؤجل). صارت كلها تُقرأ من ORG_FISCAL_YEARS عبر FY_ID، فلا تتعارض.
     needs_approval: true
+    approved: {by: علي, date: "2026-12-12", where: "hasad#1"}
   - id: D-12
     title_ar: نوع reference واستثناء PII
     text_ar: >-
@@ -466,19 +470,23 @@ decisions:
     text_ar: v1.0 يقبل SAR فقط في ORG_CURRENCY وFIN_ITEM_CURRENCY. أي عملة أخرى ← structurally_rejected.
     needs_approval: false
 
-# ─────────────────────────────────────────────── ملاحظات على الوثيقة v0.4 (لا يحسمها القاموس)
+# ─────────────────────────────────────────────── ملاحظات على الوثيقة v0.4 (عولجت كلها في v0.5، القسم ٢١)
 spec_issues_for_phase_2:
   - id: S-01
+    resolved_in: v0.5
     text_ar: >-
       بقايا مسار المجلد المؤجل: ٤.١ «ويمكن للجمعية الكبيرة توزيع الأوراق على ملفات»، وXSH-001 «بين ملفين»،
       وXSH-002 وXSH-005 «في كل الملفات». في ملف واحد XSH-005 بلا معنى، وXSH-002 تصير: ORG_REPORT_YEAR وFIN_YEAR وBEN_COUNTING_PERIOD تشير إلى السنة نفسها.
   - id: S-02
+    resolved_in: v0.5
     text_ar: >-
       PII-001 صار شقين (الجوال والبريد error/critical، ونمط الهوية warning/high)، لكن ٧.٢/١ ما زال يقول «أي fail في PII-001» يمنع الحكم.
       يلزم: الشق الحرج فقط في ٧.٢/١، أو قسمة القاعدة إلى PII-001 وPII-001b.
   - id: S-03
+    resolved_in: v0.5
     text_ar: >-
       محور «التحقق الآلي» (٧.٢): fail في قاعدة warning بلا fail في error ولا not_evaluable لا يقع تحت أي من القيم الثلاث.
       المقترح: «اجتاز» = لا fail ولا not_evaluable في أي قاعدة error، والتنبيهات تظهر في عدد التنبيهات لا في هذا المحور.
   - id: S-04
+    resolved_in: v0.5
     text_ar: الأثر الرجعي لقاعدة السنة الأولى بلا تاريخ في الوثيقة؛ اقتراح القاموس في D-07.
