@@ -1,0 +1,176 @@
+# حصاد: السجل النظامي
+# المرجع: docs/SPEC_v0.4.md القسم ١١.
+# كل ملخص هنا إعادة صياغة لا نسخ. لا يُستخدم التزام حالته غير "verified" في أي حكم أو رسالة للمستخدم.
+
+registry_version: "0.1.0"
+last_reviewed: "2026-12-07"
+
+instruments:
+  - id: GOV_RULES
+    title_ar: قواعد حوكمة الجمعيات والمؤسسات الأهلية
+    issued_by_ar: مجلس إدارة المركز الوطني لتنمية القطاع غير الربحي
+    original_decision: {no: "ت/9/1/23", date_hijri: "1444-12-18"}
+    last_amendment: {no: "ق/5/16/25", date_hijri: "1447-06-19"}
+    published: {date_gregorian: "2026-02-12", date_hijri: "1447-08-24"}
+    source_url: https://www.uqn.gov.sa/decisions-and-regulations/4000254
+    read_extent: كامل النص حتى المادة ٤٧ (الأخيرة)
+    short_ref: "ق"
+
+  - id: EXEC_REG
+    title_ar: اللائحة التنفيذية لنظام الجمعيات والمؤسسات الأهلية
+    issued_by_ar: مجلس إدارة المركز الوطني لتنمية القطاع غير الربحي
+    original_decision: {no: "ق/2/1/2022", date_hijri: "1444-03-22"}
+    amendments:
+      - {no: "1/ت/2/23", date_hijri: "1444-06-10"}
+      - {no: "ق/5/8/2023", date_hijri: "1445-03-19"}
+      - {no: "ق/4/16/25", date_hijri: "1447-06-19"}
+      - {no: "ت/1/27/26", date_hijri: "1447-07-26"}
+    published: {date_gregorian: "2026-02-06"}
+    source_url: https://www.uqn.gov.sa/decisions-and-regulations/4000284
+    read_extent: كامل النص حتى المادة ١٢٩ (الأخيرة)
+    short_ref: "ل"
+
+# effective: تاريخ نفاذ كل حكم بعينه لم يُتحقق منه (النص المنشور نسخة موحدة بآخر تعديلاته).
+# لذلك effective = null في كل البنود، وأي قاعدة تحتاج تاريخ النفاذ تعالجه كما في temporal_handling.
+
+obligations:
+  - id: R-GOV-43
+    instrument: GOV_RULES
+    article: 43
+    paragraph: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    summary_ar: ما يجب أن يفصح عنه التقرير السنوي للجمعية، في ١٤ بندًا.
+    paragraphs_ar:
+      1: الأحكام التي تعذر تطبيقها من النظام واللائحة والقواعد واللائحة الأساسية، مع أسبابها.
+      2: أسماء أعضاء المجلس وأعضاء اللجان وشاغلي الوظائف القيادية، ووظائفهم الحالية والسابقة ومؤهلاتهم وخبراتهم.
+      3: عدد اجتماعات المجلس في السنة المالية الأخيرة وتواريخها، وسجل حضور كل اجتماع بأسماء الحاضرين.
+      4: اللجان ورؤساؤها وأعضاؤها، وعدد اجتماعاتها وتواريخها، وحضور الأعضاء لكل اجتماع.
+      5: الوسائل التي اعتمد عليها المجلس في تقييم أدائه وأداء اللجان.
+      6: سياسة المكافآت، وتفاصيل مكافآت أعضاء المجلس واللجان المنبثقة عنه. (النص لا يذكر الأسماء.)
+      7: أي حكم أو قرار أو عقوبة أو جزاء أو تدبير احترازي أو قيد مفروض على الجمعية من أي جهة، مع سببه والجهة الموقعة له وعلاجه ومنع تكراره.
+      8: تواريخ اجتماعات الجمعية العمومية في السنة المالية الأخيرة وقراراتها.
+      9: وصف أنواع الأنشطة الرئيسة للجمعية وفروعها.
+      10: جدول أو رسم لنتائج الأعمال في السنوات المالية الخمس الأخيرة أو منذ التأسيس، أيهما أقصر.
+      11: إيضاح أي فروقات مالية جوهرية في نتائج الأعمال عن السنة السابقة.
+      12: تفاصيل الأعمال أو العقود التي فيها مصلحة لعضو مجلس أو موظف قيادي أو ذي علاقة بأي منهم (الأسماء، والأعمال، وطبيعتها، وشروطها، ومدتها، ومبلغها)، أو الإفصاح بعدم وجودها.
+      13: مدى وجود تحفظات من مراجع الحسابات على القوائم والتقارير المالية السنوية، وأسبابها، وآليات معالجتها.
+      14: أي متطلبات أو إفصاحات أخرى يطلبها المركز.
+    applies_to: [association, foundation]
+    level: binding
+    used_by: ["GOV43-001..GOV43-014", "GOV_DISCLOSURES"]
+    last_verified: "2026-12-07"
+    verified_by: Claude Code (قراءة النص الكامل من source_url)
+    status: verified
+
+  - id: R-GOV-29-2
+    instrument: GOV_RULES
+    article: 29
+    paragraph: [2]
+    summary_ar: من ضوابط صرف مكافآت عضوية المجلس واللجان الإفصاح عنها في التقرير السنوي والقوائم المالية. ينطبق عند صرف مكافآت فقط.
+    applies_to: [association]
+    level: binding
+    used_by: [GOV43-006, GOV-007]
+    last_verified: "2026-12-07"
+    verified_by: Claude Code (قراءة النص الكامل من source_url)
+    status: verified
+
+  - id: R-REG-29-15
+    instrument: EXEC_REG
+    article: 29
+    paragraph: [15]
+    summary_ar: من اختصاصات مجلس إدارة الجمعية تزويد المركز بالحساب الختامي والتقارير المالية المدققة من المراجع الخارجي بعد إقرار الجمعية العمومية لها، خلال أربعة أشهر من نهاية السنة المالية.
+    applies_to: [association]
+    level: binding
+    used_by: [FIN_CENTER_SUBMISSION_DATE, GOV-008]
+    last_verified: "2026-12-07"
+    verified_by: Claude Code (قراءة النص الكامل من source_url)
+    status: verified
+
+  - id: R-REG-29-20
+    instrument: EXEC_REG
+    article: 29
+    paragraph: [20]
+    summary_ar: من اختصاصات مجلس إدارة الجمعية نشر الحساب الختامي والتقارير المالية والإدارية في المقر أو الموقع الإلكتروني. لا يحدد النص مدة للنشر.
+    applies_to: [association]
+    level: binding
+    used_by: [FIN_PUBLICATION_DATE, FIN_PUBLICATION_CHANNEL]
+    last_verified: "2026-12-07"
+    verified_by: Claude Code (قراءة النص الكامل من source_url)
+    status: verified
+
+  - id: R-REG-115-1-2
+    instrument: EXEC_REG
+    article: 115
+    paragraph: [1, 2]
+    summary_ar: >-
+      السنة المالية الأولى تبدأ من تاريخ الترخيص وتنتهي بنهاية ديسمبر من عام الترخيص، بشرط ألا تقل عن ستة أشهر؛
+      فإن بقي من العام أقل من ستة أشهر انتهت بنهاية ديسمبر من العام التالي. وما بعدها اثنا عشر شهرًا ميلاديًا
+      تنتهي في ديسمبر، أو بما تحدده اللائحة الأساسية.
+    applies_to: [association, foundation]
+    level: binding
+    used_by: [FIN-014, ORG_FISCAL_YEARS, ORG_LICENSE_DATE]
+    last_verified: "2026-12-07"
+    verified_by: Claude Code (قراءة النص الكامل من source_url)
+    status: verified
+    temporal_handling: >-
+      تاريخ نفاذ هذا الحكم بصيغته الحالية غير متحقق منه، ونص النسخ السابقة من اللائحة لم يُقرأ.
+      لذلك فحص السنة الأولى في FIN-014 يُطبق فقط إذا كان ORG_LICENSE_DATE في تاريخ نشر النسخة الحالية
+      (2026-02-06) أو بعده. قبل ذلك: not_applicable بسبب صريح ("النص النافذ وقت الترخيص لم يُقرأ").
+      القرار D-07 في data_dictionary.yaml، ويُعدل إذا قُرئ النص التاريخي.
+
+  - id: R-REG-115-3
+    instrument: EXEC_REG
+    article: 115
+    paragraph: [3]
+    summary_ar: يجب التعاقد مع مراجع حسابات خارجي مرخص له في المملكة، وتزويد المركز بالحساب الختامي للسنة المنتهية خلال أربعة أشهر من نهايتها.
+    applies_to: [association, foundation]
+    level: binding
+    used_by: [FIN-009, FIN_CENTER_SUBMISSION_DATE, GOV-008]
+    last_verified: "2026-12-07"
+    verified_by: Claude Code (قراءة النص الكامل من source_url)
+    status: verified
+
+  - id: R-REG-30-2
+    instrument: EXEC_REG
+    article: 30
+    paragraph: [2]
+    summary_ar: يجب على مجلس إدارة الجمعية تشكيل لجنتين، إحداهما للمراجعة والأخرى للترشيحات والمكافآت، وفق قواعد المركز.
+    applies_to: [association]
+    level: binding
+    used_by: [GOV43-004 (info فقط)]
+    last_verified: "2026-12-07"
+    verified_by: Claude Code (قراءة النص الكامل من source_url)
+    status: verified
+
+  - id: R-REG-1-13
+    instrument: EXEC_REG
+    article: 1
+    paragraph: [13]
+    summary_ar: >-
+      الوظائف القيادية: وظيفة المسؤول الأول في الجمعية الذي يرجع للمجلس (كالمدير العام أو الرئيس التنفيذي)،
+      وأي وظيفة إدارية عليا يكون المسؤول الأول رئيسها المباشر.
+    applies_to: [association, foundation]
+    level: binding
+    used_by: [GOV43_02_PEOPLE, template README]
+    last_verified: "2026-12-07"
+    verified_by: Claude Code (قراءة النص الكامل من source_url)
+    status: verified
+
+removed_unused:
+  - {ref: "ل م٢٩/١٦", reason: الموازنة التقديرية للسنة الجديدة، لا يقابلها حقل ولا قاعدة}
+  - {ref: "ق م٢٢/٧", reason: لا يقابلها حقل ولا قاعدة}
+  - {ref: "ق م٤٠/٣", reason: سياسات الخدمات من اختصاص سكيل حوكمة}
+
+deferred_v1_1:
+  - {ref: "ل م٥٨/٨", reason: مقابل ل م٢٩/١٥ للمؤسسات}
+  - {ref: "ل م٥٨/١٢", reason: مقابل ل م٢٩/٢٠ للمؤسسات}
+
+not_read:
+  - نظام حماية البيانات الشخصية ولائحته
+  - نص نظام الجمعيات والمؤسسات الأهلية (م/8)
+  - أي نماذج أو تعليمات يصدرها المركز خارج أم القرى (ومنها ما قد يدخل في ق م٤٣/١٤)
+  - النسخ السابقة للائحة التنفيذية وتواريخ نفاذ أحكامها
+
+no_text_found:
+  - اعتماد الجمعية العمومية للتقرير السنوي نفسه
+  - رفع التقرير السنوي للمركز
+  - إلزامية دليل قياس الأثر
