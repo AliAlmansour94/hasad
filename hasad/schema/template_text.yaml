@@ -1,0 +1,215 @@
+# نصوص القالب التي يقرؤها الموظف. لا معرّفات تقنية هنا. البنية من data_dictionary.yaml.
+
+# اسم اللسان حيث لا يصلح label_ar (حد Excel ‏31 حرفًا وبلا /)
+tabs:
+  GOV43_FORM: إفصاحات م٤٣
+  GOV43_02_PEOPLE: م٤٣-٢ المجلس والقيادات
+  GOV43_MEETINGS: م٤٣-٣ و٤ الاجتماعات
+  GOV43_ATTENDANCE: م٤٣-٣ و٤ الحضور
+  GOV43_08_GA_MEETINGS: م٤٣-٨ اجتماعات العمومية
+  GOV43_08_DECISIONS: م٤٣-٨ قرارات العمومية
+  GOV43_12_CONTRACTS: م٤٣-١٢ عقود ذات مصلحة
+  BEN_FORM: المستفيدون
+  FIN_FORM: المالية
+  REPORT_FORM: محتوى التقرير
+  REPORT_LINKS: الروابط والحسابات
+
+# عدد صفوف الإدخال (الافتراضي 100)
+rows: {ORG_FISCAL_YEARS: 10, ROLE_MAP: 20, GOV43_ATTENDANCE: 1000, GOV43_MEETINGS: 200, GOV43_08_DECISIONS: 200, FIN_ITEMS: 500, FIN_HIST: 10, EVIDENCE: 300}
+
+# ما تعبئه في كل ورقة (يظهر في «ابدأ من هنا»)
+purpose:
+  ORG_PROFILE: اسم الجمعية وترخيصها وسنة التقرير
+  ORG_FISCAL_YEARS: آخر خمس سنوات مالية منتهية، أو كل السنوات منذ الترخيص إن كانت أقل
+  ROLE_MAP: أي إدارة عندكم تقوم بكل دور
+  GOV43_FORM: أسئلة الإفصاح بنعم أو لا. ابدأ بها قبل بقية أوراق م٤٣
+  GOV43_01_ITEMS: فقط إذا كان جواب البند ١ «نعم»
+  GOV43_02_PEOPLE: كل عضو مجلس وعضو لجنة وقيادي، في صف
+  GOV43_MEETINGS: كل اجتماع للمجلس أو لجنة، في صف
+  GOV43_ATTENDANCE: كل شخص في كل اجتماع، في صف
+  GOV43_04_COMMITTEES: كل لجنة في صف
+  GOV43_04_MEMBERS: كل عضو في كل لجنة، في صف
+  GOV43_06_REMUNERATION: فقط إذا صُرفت مكافآت لأعضاء المجلس أو اللجان
+  GOV43_07_CASES: فقط إذا كان جواب البند ٧ «نعم»
+  GOV43_08_GA_MEETINGS: كل اجتماع للجمعية العمومية، في صف
+  GOV43_08_DECISIONS: كل قرار للجمعية العمومية، في صف
+  GOV43_09_ACTIVITIES: الأنشطة الرئيسة للجمعية
+  GOV43_09_BRANCHES: فقط إذا كان للجمعية فروع
+  GOV43_12_CONTRACTS: فقط إذا كان جواب البند ١٢ «نعم»
+  GOV43_14_ITEMS: فقط إذا كان جواب البند ١٤ «نعم»
+  BEN_FORM: طريقة عد المستفيدين، ثم الإجمالي
+  BEN_CATEGORIES: توزيع المستفيدين حسب العمر أو المنطقة أو غيرهما
+  BEN_PROGRAMS: كل برنامج أو مبادرة، ووصفها وصورها للتقرير
+  FIN_FORM: حالة القوائم المالية وإجمالياتها
+  FIN_ITEMS: بنود الإيرادات والمصروفات التي تكوّن الإجماليات
+  FIN_HIST: إيرادات ومصروفات كل سنة من السنوات المالية
+  FIN_VARIANCE: تفسير الفروقات الكبيرة عن السنة السابقة
+  REPORT_FORM: الرؤية والرسالة والكلمات والشعار. كله اختياري
+  REPORT_STATS: الرضا والتطوع والشراكات. اختياري
+  REPORT_LINKS: الموقع والحسابات والتراخيص، وتصير رموز QR. اختياري
+  EVIDENCE: قائمة المستندات التي تثبت البيانات. لا ترفع المستند نفسه
+
+# عنوان قبل حقل في أوراق النموذج
+sections:
+  GOV43_01_EXISTS: البند ١
+  GOV43_03_DECLARED_COUNT: البند ٣
+  GOV43_04_NO_COMMITTEES: البند ٤
+  GOV43_05_EXISTS: البند ٥
+  GOV43_06_POLICY_EXISTS: البند ٦
+  GOV43_07_EXISTS: البند ٧
+  GOV43_08_EXISTS: البند ٨
+  GOV43_09_BRANCHES_EXIST: البند ٩
+  GOV43_11_EXISTS: البند ١١
+  GOV43_12_EXISTS: البند ١٢
+  GOV43_13_DESCRIPTION: البند ١٣ (فقط إذا كان في رأي مراجع الحسابات تحفظات)
+  GOV43_14_EXISTS: البند ١٤
+  BEN_UNIQUE_DEFINITION: طريقة العد
+  BEN_UNIQUE_TOTAL: الأعداد
+  FIN_YEAR: القوائم ومراجع الحسابات
+  FIN_GA_APPROVAL_STATUS: إقرار الجمعية العمومية
+  FIN_STATEMENT_SOURCE: مصدر الأرقام
+  FIN_REV_TOTAL: الإجماليات
+  FIN_CENTER_SUBMISSION_STATUS: تزويد المركز
+  FIN_PUBLICATION_STATUS: النشر
+  REP_TITLE: نبذة عن الجمعية
+  REP_KING_QUOTE: الكلمات
+  REP_GOV_SCORE: تقييم الحوكمة
+  REP_LOGO: الشعار والألوان
+
+# شرح الحقل. ما لم يُذكر هنا يُؤخذ من note_ar
+help:
+  ORG_REGISTRATION_NO: رقم تسجيل الجمعية لدى المركز
+  ORG_LEGAL_FORM: حصاد يدعم الجمعيات الأهلية فقط حاليًا
+  ORG_REPORT_YEAR: "اختر من القائمة. إن كانت فارغة فعبّئ ورقة «السنوات المالية» أولًا"
+  ORG_BRANCH_COUNT: يُحسب تلقائيًا من ورقة الفروع
+  ORG_CURRENCY: ريال سعودي فقط
+  FY_ID: "اكتب السنة مثل 2025، أو 2025-2026 إذا امتدت على سنتين"
+  FY_TYPE: "«أولى» لأول سنة بعد الترخيص، و«انتقالية» عند تغيير بداية السنة"
+  FY_BASIS: "ل م١١٥ = المادة ١١٥ من اللائحة التنفيذية (الحالة المعتادة)"
+  FY_BASIS_REF: "للسنة الانتقالية: سجّل القرار في «سجل مراجع الأدلة» ثم اختره هنا"
+  GOV43_01_EXISTS: "أحكام من قواعد الحوكمة لم تستطع الجمعية تطبيقها. «لا» جواب مقبول"
+  GOV43_03_DECLARED_COUNT: "المنعقدة فقط، بلا المؤجلة والملغاة. وصفر مقبول"
+  GOV43_04_NO_COMMITTEES: "انتبه للصيغة: «نعم» تعني ليس لدينا لجان، و«لا» تعني لدينا لجان"
+  GOV43_05_METHOD: مثل استبانة تقييم ذاتي سنوية
+  GOV43_06_POLICY_REF: "سجّل السياسة في «سجل مراجع الأدلة» ثم اخترها هنا"
+  GOV43_06_PAID_EXISTS: "لأعضاء المجلس واللجان فقط. رواتب الموظفين لا تدخل هنا"
+  GOV43_11_EXISTS: "«لا» جواب مقبول، ومنه السنة المالية الأولى"
+  GOV43_13_DESCRIPTION: من تقرير مراجع الحسابات كما هي
+  GOV43_14_EXISTS: "سجّل ما طلبه المركز منكم. حصاد لا يعرف قائمة متطلباته"
+  G02_ROLE: "تعريف «وظيفة قيادية» في ورقة «ابدأ من هنا»"
+  G02_COMMITTEE: "لعضو اللجنة فقط. تظهر القائمة بعد تعبئة ورقة اللجان"
+  MTG_ID: "رمز قصير لا يتكرر، مثل م-1"
+  MTG_COMMITTEE_ID: لاجتماعات اللجان فقط
+  ATT_MTG_ID: اختر رمز الاجتماع من القائمة
+  ATT_PERSON_NAME: "اختر الاسم من القائمة حتى لا تختلف كتابته"
+  ATT_STATUS: "الإنابة لا تجوز في اجتماعات اللجان"
+  COM_ID: "رمز قصير لا يتكرر، مثل ل-1"
+  COM_DECLARED_COUNT: "المنعقدة فقط. وصفر مقبول"
+  GA_MTG_ID: "رمز قصير لا يتكرر، مثل ع-1"
+  GA_MTG_DECISION_COUNT: "يجب أن يساوي عدد الصفوف في ورقة القرارات. وصفر مقبول"
+  GA_DEC_STATUS: "إن كان عليه اعتراض فاختر «قيد الاعتراض»"
+  ACT_ID: "رمز قصير لا يتكرر، مثل ن-1"
+  BR_ID: "رمز قصير لا يتكرر، مثل ف-1"
+  CTR_END: للعقد محدد المدة فقط
+  CTR_AMOUNT: للمبلغ المحدد فقط
+  CTR_AMOUNT_BASIS: للمبلغ المتغير فقط
+  BEN_UNIQUE_DEFINITION: "اختر الافتراضي إن كان الشخص عندكم يُعد مرة واحدة مهما تكررت خدماته"
+  BEN_SERVICE_DEFINITION: "ما الذي يُعد خدمة عندكم؟ مثل جلسة أو دورة مسجلة"
+  BEN_COUNTING_PERIOD: السنة المالية نفسها المختارة للتقرير
+  BEN_UNIQUE_TOTAL: "أشخاص لا خدمات. الخدمات والزيارات لها خانات أسفل"
+  BEN_UNSPECIFIED_TOTAL: "إن كانت كل السجلات محددة الجنس فاكتب 0"
+  CAT_ID: "رمز قصير لا يتكرر، مثل ص-1"
+  CAT_GROUP: "اسم يجمع فئات التصنيف الواحد، مثل: العمر"
+  CAT_IS_EXHAUSTIVE: "«نعم» إن كانت الفئات تغطي كل المستفيدين. جواب واحد لكل المجموعة"
+  CAT_IS_EXCLUSIVE: "«نعم» إن كان كل شخص في فئة واحدة فقط. جواب واحد لكل المجموعة"
+  PRG_ID: "رمز قصير لا يتكرر، مثل ب-1"
+  PRG_IMAGES: "أسماء الملفات فقط، مثل: تدريب1.jpg، تدريب2.jpg. لا تلصق الصورة هنا"
+  PRG_IMAGES_CONSENT: "بدون «نعم» لا تنزل الصور في التقرير"
+  PRG_SAME_DEFINITION: "هل عددتم مستفيدي البرنامج بالطريقة نفسها المكتوبة في ورقة «المستفيدون»؟"
+  FIN_YEAR: السنة المالية نفسها المختارة للتقرير
+  FIN_AUDITOR_NAME: اسم مكتب المراجعة
+  FIN_AUDIT_OPINION: كما في تقرير مراجع الحسابات
+  FIN_AUDIT_RESERVATION: "إن كان «نعم» فأكمل البند ١٣ في ورقة «إفصاحات م٤٣»"
+  FIN_STATEMENT_DOCUMENT: "سجّل القوائم في «سجل مراجع الأدلة» ثم اخترها هنا"
+  FIN_NET_BASIS_ALLOWS: "«نعم» في الغالب. اسأل المحاسب إن لم تكن متأكدًا"
+  FIN_NET_RESULT: "إن كان عجزًا فاكتب علامة السالب قبل الرقم"
+  FIN_CENTER_SUBMISSION_STATUS: هل أُرسل الحساب الختامي للمركز؟
+  FIN_PUBLICATION_STATUS: هل نُشر الحساب الختامي؟
+  FIN_ITEM_ID: "رقم الحساب أو رمز قصير، مثل إ-1"
+  FIN_ITEM_CURRENCY: اتركها فارغة إن كانت بالريال
+  FIN_ITEM_PARENT_ITEM: "إن كان البند جزءًا من بند أكبر. املأ هذه أو التي بعدها، لا كلتيهما"
+  FIN_ITEM_PARENT_TOTAL: "للبنود الرئيسة: أي إجمالي تدخل فيه"
+  FIN_ITEM_SOURCE_REF: "رقم الإيضاح أو الصفحة في القوائم المالية"
+  FIN_VAR_ITEM_ID: "اختر بندًا، أو اختر إجماليًا من الخانة التالية، لا كليهما"
+  REP_KING_QUOTE: "انقلها بلفظها من مصدر رسمي. حصاد لا يكتبها ولا يعدلها"
+  REP_CROWN_PRINCE_QUOTE: "انقلها بلفظها من مصدر رسمي. حصاد لا يكتبها ولا يعدلها"
+  REP_KING_SOURCE: بدون الرابط لا تنزل الكلمة في التقرير
+  REP_CROWN_PRINCE_SOURCE: بدون الرابط لا تنزل الكلمة في التقرير
+  REP_HONORARY_APPROVED: بدون «نعم» لا تنزل الكلمة في التقرير
+  REP_CHAIR_APPROVED: بدون «نعم» لا تنزل الكلمة في التقرير
+  REP_LOGO: "اسم الملف فقط، مثل: الشعار.png. يُطلب عند إنتاج التقرير"
+  REP_ORG_CHART: "اسم الملف فقط، مثل: الهيكل.png"
+  REP_COLOR_PRIMARY: "رمز اللون، مثل 1F6F54. اتركه فارغًا إن لم تعرفه"
+  REP_COLOR_SECONDARY: "رمز اللون، مثل C8A24A. اتركه فارغًا إن لم تعرفه"
+  STAT_ID: "رمز قصير لا يتكرر، مثل ح-1"
+  STAT_METHOD: "لنسبة الرضا: أداة القياس وعدد المشاركين"
+  LINK_ID: "رمز قصير لا يتكرر، مثل ر-1"
+  LINK_IBAN: "لحساب التبرعات فقط. انسخه من خطاب البنك"
+  EVIDENCE_ID: "رمز قصير لا يتكرر، مثل د-1. تختاره في بقية الأوراق"
+
+# صف المثال في كل جدول. القوائم بمفاتيحها، ومراجع الصفوف نص للعرض فقط
+examples:
+  ORG_FISCAL_YEARS: {FY_ID: "2025", FY_START: 2025-01-01, FY_END: 2025-12-31, FY_TYPE: regular, FY_BASIS: reg_115}
+  ROLE_MAP: {ROLE_ID: PROGRAMS, ROLE_DEPARTMENT: إدارة الخدمات المساندة}
+  GOV43_01_ITEMS: {G01_RULE_REF: "قواعد الحوكمة، المادة كذا", G01_REASON: لم يكتمل تشكيل اللجنة, G01_REMEDIATION: يُستكمل في الربع الأول}
+  GOV43_02_PEOPLE: {G02_PERSON_NAME: فلان الفلاني, G02_ROLE: committee_member, G02_COMMITTEE: ل-1, G02_CURRENT_POSITIONS: مدير مالي, G02_PREVIOUS_POSITIONS: محاسب, G02_QUALIFICATIONS: بكالوريوس محاسبة, G02_EXPERIENCE: عشر سنوات في المراجعة, G02_ROLE_START: 2024-01-01}
+  GOV43_MEETINGS: {MTG_ID: م-1, MTG_BODY: committee, MTG_COMMITTEE_ID: ل-1, MTG_DATE: 2025-03-05, MTG_TYPE: عادي, MTG_HELD_STATUS: held, MTG_MINUTES_REF: د-1}
+  GOV43_ATTENDANCE: {ATT_MTG_ID: م-1, ATT_PERSON_NAME: فلان الفلاني, ATT_STATUS: present}
+  GOV43_04_COMMITTEES: {COM_ID: ل-1, COM_NAME: لجنة المراجعة, COM_CHAIR_NAME: فلان الفلاني, COM_DECLARED_COUNT: 4}
+  GOV43_04_MEMBERS: {COMM_COM_ID: ل-1, COMM_PERSON_NAME: فلان الفلاني}
+  GOV43_06_REMUNERATION: {REM_ROLE: committee, REM_TYPE: بدل حضور, REM_AMOUNT: 1000, REM_PAYMENT_DATE: 2025-12-15, REM_APPROVAL_REF: د-1}
+  GOV43_07_CASES: {CASE_TYPE: administrative, CASE_AUTHORITY: الجهة الإشرافية, CASE_DATE: 2025-06-01, CASE_REASON: تأخر تحديث البيانات, CASE_REMEDIATION: حُدّثت البيانات, CASE_PREVENTION: تذكير ربع سنوي, CASE_DOC_REF: د-1}
+  GOV43_08_GA_MEETINGS: {GA_MTG_ID: ع-1, GA_MTG_DATE: 2025-04-15, GA_MTG_TYPE: عادي, GA_MTG_HELD_STATUS: held, GA_MTG_DECISION_COUNT: 2, GA_MTG_MINUTES_REF: د-1}
+  GOV43_08_DECISIONS: {GA_DEC_MTG_ID: ع-1, GA_DEC_ID: "1", GA_DEC_TEXT: إقرار القوائم المالية, GA_DEC_STATUS: final}
+  GOV43_09_ACTIVITIES: {ACT_ID: ن-1, ACT_NAME: التدريب, ACT_DESCRIPTION: دورات تأهيل للمستفيدين, ACT_STATUS: active}
+  GOV43_09_BRANCHES: {BR_ID: ف-1, BR_NAME: الفرع الشمالي, BR_LOCATION: حي المثال, BR_STATUS: active}
+  GOV43_12_CONTRACTS: {CTR_PERSON_NAME: فلان الفلاني, CTR_RELATIONSHIP: عضو مجلس, CTR_NAME: استئجار مقر, CTR_TYPE: إيجار, CTR_TERMS: دفعتان في السنة, CTR_DURATION_TYPE: fixed, CTR_START: 2025-01-01, CTR_END: 2025-12-31, CTR_AMOUNT_STATUS: fixed, CTR_AMOUNT: 60000, CTR_EVIDENCE_REF: د-1}
+  GOV43_14_ITEMS: {CTR14_NAME: بيان إضافي, CTR14_SOURCE: خطاب, CTR14_DATE: 2025-09-01, CTR14_RESPONSE: قُدّم البيان, CTR14_EVIDENCE_REF: د-1}
+  BEN_CATEGORIES: {CAT_ID: ص-1, CAT_GROUP: العمر, CAT_TYPE: age, CAT_NAME: أقل من ١٨, CAT_COUNT: 120, CAT_IS_EXHAUSTIVE: "yes", CAT_IS_EXCLUSIVE: "yes"}
+  BEN_PROGRAMS: {PRG_ID: ب-1, PRG_NAME: برنامج التدريب, PRG_KIND: core, PRG_DESCRIPTION: دورات مهنية قصيرة, PRG_IMAGES: تدريب1.jpg, PRG_IMAGES_CONSENT: "yes", PRG_UNIQUE: 200, PRG_SERVICE_COUNT: 900, PRG_PERIOD_START: 2025-01-01, PRG_PERIOD_END: 2025-12-31, PRG_SCOPE: whole, PRG_COUNTING_METHOD: من سجل الحضور, PRG_SAME_DEFINITION: "yes"}
+  FIN_ITEMS: {FIN_ITEM_ID: إ-1, FIN_ITEM_NAME: تبرعات, FIN_ITEM_YEAR: "2025", FIN_ITEM_SCOPE: whole, FIN_ITEM_CATEGORY: revenue, FIN_ITEM_PARENT_TOTAL: FIN_REV_TOTAL, FIN_ITEM_VALUE: 3000000, FIN_ITEM_SOURCE_REF: إيضاح 5, FIN_ITEM_AUDIT_STATUS: audited}
+  FIN_HIST: {FIN_HIST_YEAR: "2025", FIN_HIST_REVENUE: 5000000, FIN_HIST_EXPENSES: 4500000, FIN_HIST_NET_RESULT: 500000, FIN_HIST_SOURCE_TYPE: audited, FIN_HIST_SOURCE_REF: د-1, FIN_HIST_METHOD_CHANGE: "no"}
+  FIN_VARIANCE: {FIN_VAR_TOTAL: FIN_REV_TOTAL, FIN_VAR_CURRENT: 5000000, FIN_VAR_PREVIOUS: 4000000, FIN_VAR_EXPLANATION: منحة جديدة خلال السنة, FIN_VAR_EVIDENCE_REF: د-1}
+  REPORT_STATS: {STAT_ID: ح-1, STAT_TYPE: satisfaction, STAT_NAME: نسبة رضا المستفيدين, STAT_VALUE: 92, STAT_UNIT: "٪", STAT_METHOD: "استبانة، 210 مشاركين", STAT_REF: د-1}
+  REPORT_LINKS: {LINK_ID: ر-1, LINK_TYPE: website, LINK_LABEL: موقع الجمعية, LINK_URL: "https://example.org"}
+  EVIDENCE: {EVIDENCE_ID: د-1, EVIDENCE_TYPE: minutes, EVIDENCE_TITLE: محضر اجتماع, EVIDENCE_DATE: 2025-03-05, EVIDENCE_OWNER_ROLE: GOV_SEC, EVIDENCE_LOCATION_NOTE: ملف المحاضر لدى أمانة المجلس}
+
+# ورقة «ابدأ من هنا» (TR-01)
+start_here:
+  title: حصاد
+  subtitle: قالب بيانات التقرير السنوي للجمعيات الأهلية
+  steps:
+    - عبّئ «بيانات الجمعية» و«السنوات المالية» و«سجل مراجع الأدلة» أولًا، لأن بقية الأوراق تختار منها.
+    - كل إدارة تعبئ أوراقها من الجدول أسفل. الملف واحد، فمرّروه بينكم ولا تعبئوا نسختين.
+    - اختر من القائمة كلما ظهر سهم بجانب الخانة، والصف الرمادي الأول في كل جدول مثال لا يُحسب.
+    - احفظ الملف بصيغته نفسها، ثم ارجع به لحصاد ليفحصه.
+  sections:
+    - title: ماذا يفعل حصاد؟
+      lines:
+        - يفحص اكتمال البيانات وتطابق أرقامها، ويقول لك ما الناقص وأين.
+        - "لا يحكم على التزام الجمعية بالأنظمة، ولا يعدّل رقمًا، ولا يعتمد التقرير."
+        - سجل مراجع الأدلة يتأكد أن المستند مسجل فقط. لا يقرأ المستند ولا يتحقق من صحته.
+    - title: التواريخ
+      lines:
+        - "الميلادي: اكتبه تاريخًا عاديًا. الهجري: اكتبه بهذا الشكل 1447-08-18."
+        - اختر «ميلادي» أو «هجري» في الخانة التي بعد التاريخ.
+    - title: إذا لم يكن عندك الرقم
+      lines:
+        - "اترك خانة الرقم فارغة، واختر السبب من خانة «الحالة». الفراغ وحده لا يُحسب صفرًا."
+        - "صفر: العدد فعلًا صفر. غير متوفر: موجود ولم يصلك. لم يُقَس: لم تقيسوه أصلًا. قيد التحقق: موجود ولم يُراجع. غير منطبق: لا ينطبق عليكم، واكتب السبب."
+    - title: لا تكتب في الملف
+      lines:
+        - رقم هوية، أو جوالًا، أو بريدًا إلكترونيًا، أو اسم مستفيد. لا تحتاجها في أي ورقة.
+        - "أسماء المجلس واللجان والقيادات مطلوبة في الإفصاح، فتُكتب في خاناتها فقط."
+    - title: من هو شاغل «وظيفة قيادية»؟
+      lines: [__LEADERSHIP__]
