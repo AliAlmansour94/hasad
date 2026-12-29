@@ -82,7 +82,7 @@ types:
 
 # ─────────────────────────────────────────────── تخطيط القالب (D-01)
 # form: ورقة عمودية، حقل في كل صف. table: جدول Excel واحد رأسه الصف الثاني (الأول مخفي للمعرّفات، D-02)، صف لكل سجل.
-form_columns: [field_id, label_ar, value, calendar, status, na_reason]
+form_columns: [field_id, requirement, label_ar, value, calendar, status, na_reason, help]
 sheets:
   - {id: START_HERE,        label_ar: ابدأ من هنا,                   layout: start_here}
   - {id: ORG_PROFILE,       label_ar: بيانات الجمعية,                layout: form,  owner_role: EXEC}
@@ -636,6 +636,13 @@ decisions:
     text_ar: >-
       suggest_from: الأسماء في الحضور واللجان والمكافآت تُقترح من ورقة المجلس واللجان والقيادات، وتُقبل كتابة غيرها (XSH-003 تنبه).
       يقلل اختلاف كتابة الاسم الواحد.
+    needs_approval: false
+  - id: D-30
+    title_ar: مواضع الصفوف وعمود الترقيم ونصوص القالب
+    text_ar: >-
+      في الجداول عمود أول مقفل للترقيم معرّفه _ROW، وصف المثال هو الثالث، والبيانات من الرابع. وفي النماذج البيانات من الثالث، والصف بلا field_id عنوان قسم.
+      المواضع مكتوبة في SYSTEM ليقرأها المحرك. وعدد الصفوف ثابت لأن حماية الورقة تمنع تمدد الجدول. والحماية بلا كلمة مرور.
+      نصوص الموظف (أسماء الألسنة والشرح والأمثلة) في template_text.yaml، منفصلة عن note_ar التقنية.
     needs_approval: false
 
 # ─────────────────────────────────────────────── أقسام التقرير (القسم ٨.٢ من الوثيقة)
