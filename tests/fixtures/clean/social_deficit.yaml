@@ -1,0 +1,24 @@
+# جمعية اجتماعية بعجز مالي، وصافي أصول سالب، وتصنيف متداخل مجموعه أكبر من الإجمالي
+form:
+  ORG_NAME: جمعية الأسر المثالية
+  BEN_MALE_TOTAL: 160
+  BEN_FEMALE_TOTAL: 150
+  BEN_UNSPECIFIED_TOTAL: 10
+  FIN_REV_TOTAL: 4700000.25
+  FIN_EXP_TOTAL: 4900000.75
+  FIN_NET_RESULT: -200000.5
+  FIN_TOTAL_ASSETS: 300000
+  FIN_TOTAL_LIABILITIES: 500000.5
+  FIN_NET_ASSETS: -200000.5
+tables:
+  FIN_ITEMS:
+    cols: [FIN_ITEM_ID, FIN_ITEM_NAME, FIN_ITEM_YEAR, FIN_ITEM_SCOPE, FIN_ITEM_CURRENCY, FIN_ITEM_CATEGORY, FIN_ITEM_PARENT_TOTAL, FIN_ITEM_VALUE, FIN_ITEM_SOURCE_REF, FIN_ITEM_AUDIT_STATUS]
+    rows:
+      - [R-1, زكوات, "2025", whole, SAR, revenue, FIN_REV_TOTAL, 4700000.25, إيضاح 5, audited]
+      - [X-1, مساعدات, "2025", whole, SAR, expense, FIN_EXP_TOTAL, 4000000, إيضاح 8, audited]
+      - [X-2, تشغيل, "2025", whole, SAR, expense, FIN_EXP_TOTAL, 900000.75, إيضاح 9, audited]
+      - [X-1, مساعدات, "2024", whole, SAR, expense, null, 4100000, إيضاح 8, audited]
+  FIN_HIST:
+    cols: [FIN_HIST_YEAR, FIN_HIST_REVENUE, FIN_HIST_EXPENSES, FIN_HIST_NET_RESULT, FIN_HIST_SOURCE_TYPE, FIN_HIST_SOURCE_REF]
+    rows: [["2021", 4000000, 3800000, 200000, audited, E-01], ["2022", 4300000, 4050000, 250000, audited, E-01], ["2023", 4500000, 4200000, 300000, audited, E-01], ["2024", 4800000, 4600000, 200000, audited, E-01], ["2025", 4700000.25, 4900000.75, -200000.5, audited, E-01]]
+  FIN_VARIANCE: {cols: [FIN_VAR_TOTAL, FIN_VAR_CURRENT, FIN_VAR_PREVIOUS, FIN_VAR_EXPLANATION, FIN_VAR_EVIDENCE_REF], rows: [[FIN_NET_RESULT, -200000.5, 200000, انخفاض الإيراد مع ثبات المساعدات, E-01]]}

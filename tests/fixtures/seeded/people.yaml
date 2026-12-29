@@ -1,0 +1,26 @@
+# أخطاء مزروعة في الحوكمة والمستفيدين والخصوصية
+form:
+  GOV43_03_DECLARED_COUNT: 5
+  GOV43_07_EXISTS: null
+  GOV43_12_EXISTS: "yes"
+  BEN_FEMALE_TOTAL: 140
+  BEN_COUNTING_PERIOD: "2024"
+  BEN_SERVICE_DEFINITION: للاستفسار 0500000000
+tables:
+  GOV43_ATTENDANCE:
+    cols: [ATT_MTG_ID, ATT_PERSON_NAME, ATT_STATUS]
+    rows: [[M-1, العضو الأول, present], [M-2, العضو الأول, present], [M-3, شخص غير مسجل, present], [M-4, العضو الثاني, present], [M-5, العضو الثالث, proxy]]
+  BEN_CATEGORIES:
+    cols: [CAT_ID, CAT_GROUP, CAT_TYPE, CAT_NAME, CAT_COUNT, CAT_IS_EXHAUSTIVE, CAT_IS_EXCLUSIVE]
+    rows: [[K-1, العمر, age, أقل من ١٨, 120, "yes", "yes"], [K-2, العمر, age, ١٨ فأكثر, 190, "yes", "yes"], [K-3, نوع الخدمة, service_type, تدريب, 321, "yes", "no"]]
+expected:
+  - BEN-002 BEN_UNIQUE_TOTAL
+  - BEN-003 CAT_COUNT 0
+  - BEN-003c CAT_COUNT 2
+  - GOV-005 GOV43_03_DECLARED_COUNT
+  - GOV-009 ATT_STATUS 4
+  - GOV43-007 GOV43_07_EXISTS
+  - GOV43-012 CTR_PERSON_NAME 0
+  - PII-001 BEN_SERVICE_DEFINITION
+  - XSH-002 ORG_REPORT_YEAR
+  - XSH-003 ATT_PERSON_NAME 2

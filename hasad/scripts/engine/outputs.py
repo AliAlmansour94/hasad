@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from .schema import allowlist
 
-PROGRAM_VERSION = "0.1.0"
+PROGRAM_VERSION = "0.9.0"
 BEN = "BEN_"
 
 

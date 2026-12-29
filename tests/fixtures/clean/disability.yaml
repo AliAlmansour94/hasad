@@ -1,0 +1,22 @@
+# جمعية إعاقة: كل بنود الإفصاح فيها إجابة «نعم»، ورأي المراجع متحفظ
+form:
+  ORG_NAME: جمعية التأهيل المثالية
+  GOV43_01_EXISTS: "yes"
+  GOV43_06_PAID_EXISTS: "yes"
+  GOV43_07_EXISTS: "yes"
+  GOV43_12_EXISTS: "yes"
+  GOV43_14_EXISTS: "yes"
+  FIN_AUDIT_OPINION: qualified
+  FIN_AUDIT_RESERVATION: "yes"
+  GOV43_13_DESCRIPTION: لم تُجرد الأصول المستودعية
+  GOV43_13_REASON: تأخر الجرد السنوي
+  GOV43_13_REMEDIATION: جرد نصف سنوي بمحضر
+tables:
+  GOV43_01_ITEMS: {cols: [G01_RULE_REF, G01_REASON], rows: [[حكم المثال, نقص الكوادر]]}
+  GOV43_06_REMUNERATION: {cols: [REM_ROLE, REM_TYPE, REM_AMOUNT, REM_APPROVAL_REF], rows: [[board, بدل حضور, 12000, E-05], [committee, بدل حضور, 4000, E-05]]}
+  GOV43_07_CASES: {cols: [CASE_TYPE, CASE_AUTHORITY, CASE_DATE, CASE_REASON, CASE_REMEDIATION, CASE_PREVENTION, CASE_DOC_REF], rows: [[administrative, جهة إشرافية, 2025-05-05, تأخر تقرير, قُدم التقرير, تقويم مواعيد, E-06]]}
+  GOV43_12_CONTRACTS:
+    cols: [CTR_PERSON_NAME, CTR_RELATIONSHIP, CTR_NAME, CTR_TYPE, CTR_TERMS, CTR_DURATION_TYPE, CTR_AMOUNT_STATUS, CTR_AMOUNT_BASIS, CTR_EVIDENCE_REF]
+    rows: [[العضو الثاني, عضو مجلس, صيانة أجهزة, خدمات, حسب الطلب, ongoing, variable, سعر الساعة, E-06]]
+  GOV43_14_ITEMS: {cols: [CTR14_NAME, CTR14_SOURCE, CTR14_RESPONSE, CTR14_EVIDENCE_REF], rows: [[بيان إضافي, تعميم, أُرفق البيان, E-06]]}
+expected: [GOV-007 REM_AMOUNT 0]
