@@ -1,0 +1,25 @@
+# جمعية صحية: محتوى تحريري كامل، وروابط، ونسب رضا، ومبادرات
+form:
+  ORG_NAME: جمعية الصحة المثالية
+  ORG_WEBSITE: https://example.org
+  REP_VISION: صحة أفضل
+  REP_GOALS: خفض الانتظار
+  REP_KING_QUOTE: نص تجريبي
+  REP_KING_SOURCE: https://example.org/a
+  REP_HONORARY_MESSAGE: نص تجريبي
+  REP_HONORARY_NAME: الرئيس الفخري
+  REP_HONORARY_APPROVED: "yes"
+  REP_GOV_SCORE: 91.5
+  REP_GOV_SCORE_YEAR: "2025"
+  REP_GOV_SCORE_REF: E-06
+  REP_LOGO: logo.png
+tables:
+  REPORT_STATS:
+    cols: [STAT_ID, STAT_TYPE, STAT_NAME, STAT_VALUE, STAT_UNIT, STAT_METHOD, STAT_REF]
+    rows: [[S-1, satisfaction, رضا المراجعين, 88.4, "%", استبانة شارك فيها 150 مراجعًا, E-06], [S-2, partnership, الشراكات, 7, شراكة, null, E-06]]
+  REPORT_LINKS:
+    cols: [LINK_ID, LINK_TYPE, LINK_LABEL, LINK_URL, LINK_IBAN]
+    rows: [[L-1, social, حساب إكس, https://x.com/example, null], [L-2, donation_account, التبرع العام, null, SA03 8000 0000 6080 1016 7519]]
+  BEN_PROGRAMS:
+    cols: [PRG_ID, PRG_NAME, PRG_KIND, PRG_DESCRIPTION, PRG_UNIQUE, PRG_SERVICE_COUNT, PRG_PERIOD_START, PRG_PERIOD_END, PRG_SCOPE, PRG_SAME_DEFINITION]
+    rows: [[P-1, عيادة متنقلة, core, كشف مبكر في الأحياء, 300, 700, 2025-01-01, 2025-12-31, whole, "yes"], [P-2, حملة توعية, initiative, null, 290, 290, 2025-10-01, 2025-10-31, whole, "no"]]

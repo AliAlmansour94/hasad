@@ -42,7 +42,11 @@ class Annual:
                         if i.result == "fail" and i.fid_hash not in closed for loc in i.cells}
         # ما منعته قواعد التقرير: كلمة بلا مصدر، وصورة بلا موافقة، وآيبان غير صحيح
         self.barred = {loc for rid in ("REP-002", "REP-003", "REP-004") for i in report_rules[rid]["insts"] if i.result == "fail" for loc in i.cells}
-        self.notes += [i.message for rid in ("REP-001", "REP-002", "REP-003", "REP-004", "REP-006") for i in report_rules[rid]["insts"] if i.result == "fail"]
+        for rid in ("REP-001", "REP-002", "REP-003", "REP-004", "REP-006"):
+            for i in report_rules[rid]["insts"]:
+                if i.result == "fail":      # تُطبع وقد يقرؤها Claude: المكان بدل ما كُتب في الخلية
+                    where = self.where(i.cells[0])
+                    self.notes.append(report_rules[rid]["rule"]["message_ar"].format_map({**i.ctx, "value": where, "program": where, "label": where}))
         self.year = V.arabic(self.x.v("ORG_REPORT_YEAR") or "")
         self.name = self.text("ORG_NAME") or MISSING
         for k in ("REP_COLOR_PRIMARY", "REP_COLOR_SECONDARY"):
@@ -51,6 +55,9 @@ class Annual:
         self.title = self.text("REP_TITLE") or "التقرير السنوي"
         self.w = Word(color(self.form["REP_COLOR_PRIMARY"].value, GREEN), color(self.form["REP_COLOR_SECONDARY"].value, GOLD),
                       f"{self.title} {self.year}", self.name, now)
+
+    def where(self, loc):
+        return f"المذكور في {loc[1]} بورقة {self.s.tab(loc[0])}"
 
     # ═══ القيم ═══
     def at(self, c):
@@ -185,7 +192,7 @@ class Annual:
             try:
                 out.append((n, safe_image(p)))
             except Exception:  # noqa: BLE001 أي تلف في الصورة
-                self.notes.append(f"الصورة «{n}» تالفة أو ليست صورة، فلم تُدرج.")
+                self.notes.append(f"الصورة «{self.where(self.at(fid_cell))}» تالفة أو ليست صورة، فلم تُدرج.")
         return out
 
     # ═══ الأقسام ═══

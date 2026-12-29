@@ -1,0 +1,49 @@
+# جمعية صغيرة حديثة: شخص واحد يحمل كل الأدوار، وثلاث سنوات فقط، بلا لجان ولا فروع
+form:
+  ORG_NAME: جمعية الحي الصغيرة
+  ORG_LICENSE_DATE: 2023-01-01
+  GOV43_03_DECLARED_COUNT: 1
+  GOV43_04_NO_COMMITTEES: "yes"
+  GOV43_05_EXISTS: "no"
+  GOV43_05_SCOPE: null
+  GOV43_05_METHOD: null
+  GOV43_05_DATE: null
+  GOV43_05_EVIDENCE_REF: null
+  GOV43_06_POLICY_EXISTS: "no"
+  GOV43_06_POLICY_REF: null
+  GOV43_09_BRANCHES_EXIST: "no"
+  GOV43_11_EXISTS: "no"
+  BEN_UNIQUE_TOTAL: 40
+  BEN_MALE_TOTAL: 0
+  BEN_FEMALE_TOTAL: 40
+  BEN_DEDUP_METHOD: manual
+  FIN_REV_TOTAL: 90000
+  FIN_EXP_TOTAL: 90000
+  FIN_NET_RESULT: 0
+  FIN_TOTAL_ASSETS: 5000
+  FIN_TOTAL_LIABILITIES: 0
+  FIN_NET_ASSETS: 5000
+tables:
+  ORG_FISCAL_YEARS:
+    cols: [FY_ID, FY_START, FY_END, FY_TYPE, FY_BASIS]
+    rows: [["2023", 2023-01-01, 2023-12-31, first, reg_115], ["2024", 2024-01-01, 2024-12-31, regular, reg_115], ["2025", 2025-01-01, 2025-12-31, regular, reg_115]]
+  ROLE_MAP:
+    cols: [ROLE_ID, ROLE_DEPARTMENT]
+    rows: [[EXEC, المدير], [GOV_SEC, المدير], [PROGRAMS, المدير], [FINANCE, المدير]]
+  GOV43_02_PEOPLE:
+    cols: [G02_PERSON_NAME, G02_ROLE, G02_CURRENT_POSITIONS, G02_PREVIOUS_POSITIONS, G02_QUALIFICATIONS, G02_EXPERIENCE]
+    rows: [[العضو الأول, board_chair, معلم, لا يوجد, بكالوريوس, عشر سنوات], [العضو الثاني, board_member, متقاعد, معلم, دبلوم, ثلاثون سنة]]
+  GOV43_MEETINGS: {cols: [MTG_ID, MTG_BODY, MTG_DATE, MTG_HELD_STATUS, MTG_MINUTES_REF], rows: [[M-1, board, 2025-01-01, held, E-03]]}
+  GOV43_ATTENDANCE: {cols: [ATT_MTG_ID, ATT_PERSON_NAME, ATT_STATUS], rows: [[M-1, العضو الأول, present], [M-1, العضو الثاني, proxy]]}
+  GOV43_04_COMMITTEES: {cols: [], rows: []}
+  GOV43_04_MEMBERS: {cols: [], rows: []}
+  GOV43_09_BRANCHES: {cols: [], rows: []}
+  BEN_CATEGORIES: {cols: [], rows: []}
+  BEN_PROGRAMS:
+    cols: [PRG_ID, PRG_NAME, PRG_KIND, PRG_UNIQUE, PRG_PERIOD_START, PRG_PERIOD_END, PRG_SCOPE, PRG_SAME_DEFINITION]
+    rows: [[P-1, حلقة أسبوعية, core, 40, 2025-01-01, 2025-12-31, whole, "yes"]]
+  FIN_ITEMS: {cols: [], rows: []}
+  FIN_HIST:
+    cols: [FIN_HIST_YEAR, FIN_HIST_REVENUE, FIN_HIST_EXPENSES, FIN_HIST_NET_RESULT, FIN_HIST_SOURCE_TYPE, FIN_HIST_SOURCE_REF]
+    rows: [["2023", 80000, 80000, 0, audited, E-01], ["2024", 88000, 88000, 0, audited, E-01], ["2025", 90000, 90000, 0, audited, E-01]]
+  FIN_VARIANCE: {cols: [], rows: []}

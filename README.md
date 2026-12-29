@@ -4,22 +4,48 @@
 
 **مدقق البيانات السنوية للجمعيات الأهلية في السعودية.**
 
-> **الحالة: قيد البناء.** القالب والفحص وإنتاج التقرير السنوي (Word) تعمل تجريبيًا، ولم تُجرَّب على بيانات جمعية فعلية بعد.
+> **إصدار تجريبي (v0.9).** يعمل من القالب إلى التقرير، ولم يُجرَّب بعد على بيانات جمعية فعلية. راجع كل ناتج قبل اعتماده.
 
-## ما الذي سيفعله
+<p align="center">
+<a href="https://claude.ai/customize/skills"><img src="https://img.shields.io/badge/2-Add_to_Claude-D97757?style=for-the-badge" alt="٢ أضفه إلى Claude"></a>
+&nbsp;
+<a href="https://github.com/AliAlmansour94/hasad/releases/latest/download/hasad.skill"><img src="https://img.shields.io/badge/1-Download_skill-6E56CF?style=for-the-badge" alt="١ حمّل السكيل"></a>
+</p>
+
+## ما الذي يفعله
 
 تعبئ إدارات الجمعية بيانات التقرير السنوي في قالب Excel موحّد، ويفحصها حصاد على الجهاز، ثم يوضح لكل ملاحظة: ما الخلل، وأين هو، وما المطلوب، ومن المسؤول. وبعد الفحص يطلب الشعار والمحتوى وينتج التقرير السنوي ملف Word قابلًا للتعديل.
 
 يحكم على **جاهزية البيانات للمراجعة** فقط. لا يحكم على الامتثال النظامي، ولا على جاهزية التقرير للنشر، ولا يتحقق من المستندات نفسها.
 
-## الفحص
+## التركيب
+
+**الموصى به: Claude Code على جهازك**، لأن ملف Excel يبقى عندك. الصق فيه هذا النص:
+
+</div>
+
+```
+ثبّت لي سكيل «حصاد» من https://github.com/AliAlmansour94/hasad
+1. نزّل https://github.com/AliAlmansour94/hasad/releases/latest/download/hasad.skill (ملف zip) وفك ضغطه.
+2. انسخ مجلد hasad إلى ~/.claude/skills/ (وفي ويندوز C:\Users\<اسمي>\.claude\skills\).
+3. تأكد أن Python 3.10 أو أحدث مثبت، ثم: python -m pip install -r ~/.claude/skills/hasad/requirements.txt
+4. قل لي: أعد تشغيل Claude Code واكتب /hasad
+```
+
+<div dir="rtl">
+
+**في موقع Claude أو تطبيقه:** حمّل الملف من الزر ١، ثم أضفه من الزر ٢. تشغيل الفحص هناك يرفع ملف Excel إلى خوادم Anthropic، والسكيل ينبهك قبل ذلك.
+
+ثم اكتب `/hasad` أو «ابي قالب التقرير السنوي»، ويمشي معك خطوة خطوة.
+
+## التشغيل بلا Claude: الفحص
 
 يحتاج Python 3.10 أو أحدث.
 
 </div>
 
 ```
-pip install openpyxl==3.1.5 PyYAML==6.0.4 hijridate==2.7.0 python-docx==1.2.0 qrcode==8.2 Pillow==13.0.0
+python -m pip install -r hasad/requirements.txt
 python hasad/scripts/check.py ملفك.xlsx --materiality 10
 ```
 
@@ -29,7 +55,7 @@ python hasad/scripts/check.py ملفك.xlsx --materiality 10
 
 تظهر النتائج في مجلد بجانب ملفك: `results.html` للقراءة، و`results.xlsx` فيه ورقة لكل إدارة، و`review.xlsx` للرد على التنبيهات. بعد تعبئته أعد الفحص مع `--review review.xlsx`.
 
-## التقرير السنوي
+## التشغيل بلا Claude: التقرير السنوي
 
 ضع الشعار والصور في مجلد، ثم:
 
@@ -70,8 +96,8 @@ python hasad/scripts/build_report.py ملفك.xlsx --assets مجلد_الصور 
 | ٢. قاموس القواعد وحالات الاختبار | مكتملة |
 | ٣. قالب Excel | مبني، وينتظر تجربة ٣ موظفين فعليين قبل اعتماده |
 | ٤ إلى ٦. محرك الفحص والنتائج | مبني، ويجتاز كل حالات الاختبار |
-| ٧. إنتاج التقرير السنوي (Word) | مبني ويجتاز اختباراته، وينتظر مراجعة التصميم في Word |
-| ٨. الاختبار الشامل | لم تبدأ |
+| ٧. إنتاج التقرير السنوي (Word) | مكتمل |
+| ٨. السكيل والاختبار الشامل | مكتمل آليًا. يبقى لـ v1.0: تجربة ٣ موظفين، و٣ إلى ٥ جمعيات فعلية |
 
 ## تنبيه
 

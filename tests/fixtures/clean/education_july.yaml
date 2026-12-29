@@ -1,0 +1,33 @@
+# جمعية تعليمية: سنتها المالية من يوليو إلى يونيو، وكل تواريخها هجرية
+calendar_default: hijri
+form:
+  ORG_NAME: جمعية التعليم المثالية
+  ORG_REPORT_YEAR: 2024-2025
+  BEN_COUNTING_PERIOD: 2024-2025
+  FIN_YEAR: 2024-2025
+  GOV43_05_DATE: 2025-06-10
+  FIN_AUDIT_REPORT_DATE: 2025-08-20
+  FIN_GA_APPROVAL_DATE: 2025-09-15
+  FIN_CENTER_SUBMISSION_DATE: 2025-10-31
+tables:
+  ORG_FISCAL_YEARS:
+    cols: [FY_ID, FY_START, FY_END, FY_TYPE, FY_BASIS]
+    rows:
+      - [2020-2021, 2020-07-01, 2021-06-30, regular, bylaws]
+      - [2021-2022, 2021-07-01, 2022-06-30, regular, bylaws]
+      - [2022-2023, 2022-07-01, 2023-06-30, regular, bylaws]
+      - [2023-2024, 2023-07-01, 2024-06-30, regular, bylaws]
+      - [2024-2025, 2024-07-01, 2025-06-30, regular, bylaws]
+  GOV43_MEETINGS:
+    cols: [MTG_ID, MTG_BODY, MTG_COMMITTEE_ID, MTG_DATE, MTG_HELD_STATUS, MTG_MINUTES_REF]
+    rows: [[M-1, board, null, 2024-07-01, held, E-03], [M-2, board, null, 2024-10-12, held, E-03], [M-3, board, null, 2025-02-11, held, E-03], [M-4, board, null, 2025-06-30, held, E-03], [M-5, committee, C-1, 2025-03-05, held, E-03]]
+  GOV43_08_GA_MEETINGS:
+    cols: [GA_MTG_ID, GA_MTG_DATE, GA_MTG_HELD_STATUS, GA_MTG_DECISION_COUNT, GA_MTG_MINUTES_REF]
+    rows: [[GA-1, 2024-10-15, held, 1, E-04]]
+  BEN_PROGRAMS:
+    cols: [PRG_ID, PRG_NAME, PRG_KIND, PRG_UNIQUE, PRG_PERIOD_START, PRG_PERIOD_END, PRG_SCOPE, PRG_SAME_DEFINITION]
+    rows: [[P-1, منح دراسية, core, 200, 2024-07-01, 2025-06-30, whole, "yes"], [P-2, معرض موسمي, seasonal, 90, 2025-03-01, 2025-03-10, whole, "no"]]
+  FIN_ITEMS: {cols: [], rows: []}
+  FIN_HIST:
+    cols: [FIN_HIST_YEAR, FIN_HIST_REVENUE, FIN_HIST_EXPENSES, FIN_HIST_NET_RESULT, FIN_HIST_SOURCE_TYPE, FIN_HIST_SOURCE_REF]
+    rows: [[2020-2021, 4000000, 3800000, 200000, audited, E-01], [2021-2022, 4300000, 4050000, 250000, audited, E-01], [2022-2023, 4500000, 4200000, 300000, audited, E-01], [2023-2024, 4800000, 4400000, 400000, audited, E-01], [2024-2025, 5000000, 4500000, 500000, audited, E-01]]
