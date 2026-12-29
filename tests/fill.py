@@ -9,9 +9,11 @@ sys.path.insert(0, str(ROOT / "hasad" / "scripts"))
 import build_template as bt  # noqa: E402
 
 
-def filled(fixture="base.yaml"):
+def filled(fixture="base.yaml", rows=None):
     data = yaml.safe_load((ROOT / "tests" / "fixtures" / fixture).read_text(encoding="utf-8"))
     b = bt.build()
+    if rows:  # قالب مصغر لتسريع الاختبار
+        b.rows = lambda sid: rows
     wb = b.build()
 
     def put(fid, row, v):
