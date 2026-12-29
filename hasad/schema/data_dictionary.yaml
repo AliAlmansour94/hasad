@@ -1,10 +1,10 @@
 # حصاد: قاموس البيانات
-# المرجع: docs/SPEC_v0.6.md الأقسام ٤ و٥. القالب يُولَّد من هذا الملف (المرحلة ٣)، والمحرك يقرؤه (المرحلة ٤).
+# المرجع: docs/SPEC_v0.7.md الأقسام ٤ و٥. القالب يُولَّد من هذا الملف (المرحلة ٣)، والمحرك يقرؤه (المرحلة ٤).
 # legal_ref يشير إلى معرّف في legal_registry.yaml. related_rules تشير إلى معرّفات القسم ٦ من الوثيقة (تُبنى في المرحلة ٢).
 
-schema_version: "0.2.0"
-template_version: "0.2.0"
-spec_version: "v0.6"
+schema_version: "0.3.0"
+template_version: "0.3.0"
+spec_version: "v0.7"
 registry_file: legal_registry.yaml
 
 # ─────────────────────────────────────────────── التعدادات
@@ -50,6 +50,9 @@ enums:
   case_type: {judicial: حكم قضائي, executive: قرار تنفيذي, administrative: قرار إداري, penalty: عقوبة, sanction: جزاء, precautionary: تدبير احترازي, restriction: قيد احتياطي}
   fin_form_totals: {FIN_REV_TOTAL: إجمالي الإيرادات, FIN_EXP_TOTAL: إجمالي المصروفات, FIN_NET_RESULT: صافي النتيجة, FIN_TOTAL_ASSETS: إجمالي الأصول, FIN_TOTAL_LIABILITIES: إجمالي الالتزامات, FIN_NET_ASSETS: صافي الأصول}
   evidence_type: {statements: قوائم مالية, auditor_report: تقرير مراجع, minutes: محضر, decision: قرار, policy: سياسة, contract: عقد, other: أخرى}
+  program_kind: {core: برنامج أو مشروع رئيس, initiative: مبادرة, seasonal: برنامج موسمي}
+  stat_type: {satisfaction: رضا المستفيدين, volunteering: التطوع, partnership: الشراكات, other: أخرى}
+  link_type: {website: الموقع الإلكتروني, map: الموقع على الخريطة, social: حساب تواصل اجتماعي, license: ترخيص, donation_account: حساب تبرعات, other: أخرى}
   roles:                # owner_role ← يربطه ROLE_MAP بإدارات الجمعية
     EXEC: الإدارة التنفيذية
     GOV_SEC: أمانة المجلس / الحوكمة
@@ -74,6 +77,8 @@ types:
   reference_list: {excel: string, pii_contact: true,  pii_id: false, separator: "،"}
   field_id_list:  {excel: string, pii_contact: true,  pii_id: false, separator: "،"}
   url:            {excel: string, pii_contact: true,  pii_id: false}
+  asset_ref:      {excel: string, pii_contact: true,  pii_id: false}   # اسم ملف داخل مجلد الأصول، بلا مسار
+  asset_ref_list: {excel: string, pii_contact: true,  pii_id: false, separator: "،"}
   year_ref:       {excel: list,   pii_contact: false, pii_id: false}   # قائمة منسدلة من FY_ID في ORG_FISCAL_YEARS
 
 # ─────────────────────────────────────────────── تخطيط القالب (D-01)
@@ -106,9 +111,12 @@ sheets:
   - {id: FIN_ITEMS,         label_ar: البنود المالية,                layout: table, owner_role: FINANCE}
   - {id: FIN_HIST,          label_ar: نتائج الأعمال التاريخية,       layout: table, owner_role: FINANCE, group: GOV43_10}
   - {id: FIN_VARIANCE,      label_ar: الفروقات الجوهرية,             layout: table, owner_role: FINANCE, group: GOV43_11}
+  - {id: REPORT_FORM,       label_ar: محتوى التقرير (نبذة وكلمات),   layout: form,  owner_role: EXEC}
+  - {id: REPORT_STATS,      label_ar: إحصاءات إضافية,                layout: table, owner_role: PROGRAMS}
+  - {id: REPORT_LINKS,      label_ar: الروابط والحسابات والتراخيص,   layout: table, owner_role: EXEC}
   - {id: EVIDENCE,          label_ar: سجل مراجع الأدلة,              layout: table, owner_role: ANY}
   - {id: SYSTEM,            label_ar: SYSTEM,                        layout: system, hidden: very_hidden}
-# العدد: 28 ورقة (الحد max_sheets = 30).
+# العدد: 31 ورقة (الحد max_sheets = 40).
 
 # ─────────────────────────────────────────────── مجموعات م٤٣ (GOV43-001..014)
 # exists_field: الحقل الذي يصرح بـ«لا يوجد». detail_sheets: ما يلزم أن يحتوي صفًا واحدًا على الأقل إذا EXISTS = نعم.
@@ -314,6 +322,10 @@ fields:
   # ═══ BEN_PROGRAMS (table) ═══
   - {field_id: PRG_ID, label_ar: معرّف البرنامج, sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: reference, key: true, related_rules: [BEN-004]}
   - {field_id: PRG_NAME, label_ar: البرنامج, sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: text, classification: public}
+  - {field_id: PRG_KIND, label_ar: النوع, sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: enum, enum: program_kind, classification: public, note_ar: "يحدد قسمه في التقرير"}
+  - {field_id: PRG_DESCRIPTION, label_ar: وصف البرنامج, sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: long_text, requirement_level: optional, classification: public}
+  - {field_id: PRG_IMAGES, label_ar: صور البرنامج (حتى صورتين), sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: asset_ref_list, requirement_level: optional, classification: public, related_rules: [REP-001]}
+  - {field_id: PRG_IMAGES_CONSENT, label_ar: هل توجد موافقة موثقة على نشر صور الأشخاص؟, sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: yes_no, requirement_level: conditional, condition: "PRG_IMAGES مُدخل", related_rules: [REP-003]}
   - {field_id: PRG_UNIQUE, label_ar: المستفيدون الفريدون, sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: integer, allowed_range: [0, null], status_column: true, allowed_statuses: [available, zero, unavailable, not_measured, under_review], related_rules: [BEN-005, BEN-006, BEN-006b, BEN-009]}
   - {field_id: PRG_SERVICE_COUNT, label_ar: عدد الخدمات, sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: integer, allowed_range: [0, null], requirement_level: optional, status_column: true, allowed_statuses: [available, zero, unavailable, not_measured, under_review], related_rules: [BEN-005, BEN-009]}
   - {field_id: PRG_PERIOD_START, label_ar: بداية فترة العد, sheet: BEN_PROGRAMS, owner_role: PROGRAMS, type: date, related_rules: [BEN-001, BEN-006]}
@@ -383,6 +395,49 @@ fields:
   - {field_id: FIN_VAR_EXPLANATION, label_ar: التفسير, sheet: FIN_VARIANCE, owner_role: FINANCE, type: long_text, requirement_level: regulatory, legal_ref: R-GOV-43, related_rules: [GOV43-011, FIN-007]}
   - {field_id: FIN_VAR_EVIDENCE_REF, label_ar: مرجع المستند, sheet: FIN_VARIANCE, owner_role: FINANCE, type: reference, requirement_level: optional, related_rules: [GOV-003], foreign_key: EVIDENCE_ID}
   # الفرق ونسبته يحسبهما المحرك (engine/calc)، ولا يُدخلان.
+
+  # ═══ REPORT_FORM (form): محتوى تحريري للتقرير، لا يُفحص حسابيًا (D-27) ═══
+  - {field_id: REP_TITLE, label_ar: عنوان التقرير, sheet: REPORT_FORM, owner_role: EXEC, type: text, requirement_level: optional, classification: public}
+  - {field_id: REP_VISION, label_ar: الرؤية, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public}
+  - {field_id: REP_MISSION, label_ar: الرسالة, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public}
+  - {field_id: REP_PRINCIPLES, label_ar: المبادئ, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public}
+  - {field_id: REP_VALUES, label_ar: القيم, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public}
+  - {field_id: REP_GOALS, label_ar: الأهداف, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public}
+  - {field_id: REP_TARGET_GROUP, label_ar: الفئة المستهدفة, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public}
+  - {field_id: REP_KING_QUOTE, label_ar: كلمة خادم الحرمين الشريفين, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public, note_ar: "نص منشور تنقله الجمعية بلفظه. حصاد وClaude لا يكتبانه ولا يعدلانه", related_rules: [REP-002]}
+  - {field_id: REP_KING_SOURCE, label_ar: مصدر الكلمة (رابط رسمي), sheet: REPORT_FORM, owner_role: EXEC, type: url, requirement_level: conditional, condition: "REP_KING_QUOTE مُدخل", classification: public, related_rules: [REP-002]}
+  - {field_id: REP_CROWN_PRINCE_QUOTE, label_ar: كلمة ولي العهد, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public, note_ar: "نص منشور تنقله الجمعية بلفظه. حصاد وClaude لا يكتبانه ولا يعدلانه", related_rules: [REP-002]}
+  - {field_id: REP_CROWN_PRINCE_SOURCE, label_ar: مصدر الكلمة (رابط رسمي), sheet: REPORT_FORM, owner_role: EXEC, type: url, requirement_level: conditional, condition: "REP_CROWN_PRINCE_QUOTE مُدخل", classification: public, related_rules: [REP-002]}
+  - {field_id: REP_HONORARY_MESSAGE, label_ar: كلمة الرئيس الفخري, sheet: REPORT_FORM, owner_role: GOV_SEC, type: long_text, requirement_level: optional, classification: public, related_rules: [REP-002]}
+  - {field_id: REP_HONORARY_NAME, label_ar: اسم الرئيس الفخري, sheet: REPORT_FORM, owner_role: GOV_SEC, type: person_name, requirement_level: conditional, condition: "REP_HONORARY_MESSAGE مُدخل", classification: personal-disclosure, related_rules: [REP-002]}
+  - {field_id: REP_HONORARY_APPROVED, label_ar: هل اعتمد صاحب الكلمة نصها؟, sheet: REPORT_FORM, owner_role: GOV_SEC, type: yes_no, requirement_level: conditional, condition: "REP_HONORARY_MESSAGE مُدخل", related_rules: [REP-002]}
+  - {field_id: REP_CHAIR_MESSAGE, label_ar: كلمة رئيس مجلس الإدارة, sheet: REPORT_FORM, owner_role: GOV_SEC, type: long_text, requirement_level: optional, classification: public, related_rules: [REP-002]}
+  - {field_id: REP_CHAIR_NAME, label_ar: اسم رئيس مجلس الإدارة, sheet: REPORT_FORM, owner_role: GOV_SEC, type: person_name, requirement_level: conditional, condition: "REP_CHAIR_MESSAGE مُدخل", classification: personal-disclosure, related_rules: [REP-002]}
+  - {field_id: REP_CHAIR_APPROVED, label_ar: هل اعتمد صاحب الكلمة نصها؟, sheet: REPORT_FORM, owner_role: GOV_SEC, type: yes_no, requirement_level: conditional, condition: "REP_CHAIR_MESSAGE مُدخل", related_rules: [REP-002]}
+  - {field_id: REP_CLOSING, label_ar: الكلمة الأخيرة والشكر, sheet: REPORT_FORM, owner_role: EXEC, type: long_text, requirement_level: optional, classification: public}
+  - {field_id: REP_GOV_SCORE, label_ar: نتيجة تقييم الحوكمة, sheet: REPORT_FORM, owner_role: GOV_SEC, type: decimal, unit: percent, allowed_range: [0, 100], requirement_level: optional, classification: public, related_rules: [REP-006]}
+  - {field_id: REP_GOV_SCORE_YEAR, label_ar: سنة التقييم, sheet: REPORT_FORM, owner_role: GOV_SEC, type: text, requirement_level: conditional, condition: "REP_GOV_SCORE مُدخل", classification: public, related_rules: [REP-006]}
+  - {field_id: REP_GOV_SCORE_REF, label_ar: مرجع نتيجة التقييم, sheet: REPORT_FORM, owner_role: GOV_SEC, type: reference, requirement_level: conditional, condition: "REP_GOV_SCORE مُدخل", foreign_key: EVIDENCE_ID, related_rules: [REP-006, GOV-003]}
+  - {field_id: REP_LOGO, label_ar: ملف الشعار, sheet: REPORT_FORM, owner_role: EXEC, type: asset_ref, requirement_level: optional, classification: public, note_ar: "يُطلب عند إنتاج التقرير، لا عند الفحص", related_rules: [REP-001]}
+  - {field_id: REP_ORG_CHART, label_ar: ملف الهيكل التنظيمي, sheet: REPORT_FORM, owner_role: EXEC, type: asset_ref, requirement_level: optional, classification: public, related_rules: [REP-001]}
+  - {field_id: REP_COLOR_PRIMARY, label_ar: اللون الأساسي (HEX), sheet: REPORT_FORM, owner_role: EXEC, type: text, requirement_level: optional, classification: public}
+  - {field_id: REP_COLOR_SECONDARY, label_ar: اللون الثانوي (HEX), sheet: REPORT_FORM, owner_role: EXEC, type: text, requirement_level: optional, classification: public}
+
+  # ═══ REPORT_STATS (table) ═══
+  - {field_id: STAT_ID, label_ar: معرّف الإحصائية, sheet: REPORT_STATS, owner_role: PROGRAMS, type: reference, key: true, related_rules: [STR-018]}
+  - {field_id: STAT_TYPE, label_ar: النوع, sheet: REPORT_STATS, owner_role: PROGRAMS, type: enum, enum: stat_type}
+  - {field_id: STAT_NAME, label_ar: الإحصائية, sheet: REPORT_STATS, owner_role: PROGRAMS, type: text, classification: public, note_ar: "مثل: نسبة الرضا، عدد المتطوعين، ساعات التطوع"}
+  - {field_id: STAT_VALUE, label_ar: القيمة, sheet: REPORT_STATS, owner_role: PROGRAMS, type: decimal, classification: public, related_rules: [STR-011]}
+  - {field_id: STAT_UNIT, label_ar: الوحدة, sheet: REPORT_STATS, owner_role: PROGRAMS, type: text, classification: public}
+  - {field_id: STAT_METHOD, label_ar: طريقة القياس, sheet: REPORT_STATS, owner_role: PROGRAMS, type: text, requirement_level: conditional, condition: "STAT_TYPE = satisfaction", classification: public, note_ar: "أداة القياس وعدد المشاركين. نسبة رضا بلا عينة لا معنى لها", related_rules: [REP-006]}
+  - {field_id: STAT_REF, label_ar: مرجع الدليل, sheet: REPORT_STATS, owner_role: PROGRAMS, type: reference, requirement_level: optional, foreign_key: EVIDENCE_ID, related_rules: [GOV-003]}
+
+  # ═══ REPORT_LINKS (table): تُولَّد رموز QR منها محليًا ═══
+  - {field_id: LINK_ID, label_ar: المعرّف, sheet: REPORT_LINKS, owner_role: EXEC, type: reference, key: true, related_rules: [STR-018]}
+  - {field_id: LINK_TYPE, label_ar: النوع, sheet: REPORT_LINKS, owner_role: EXEC, type: enum, enum: link_type}
+  - {field_id: LINK_LABEL, label_ar: الاسم الظاهر, sheet: REPORT_LINKS, owner_role: EXEC, type: text, classification: public}
+  - {field_id: LINK_URL, label_ar: الرابط, sheet: REPORT_LINKS, owner_role: EXEC, type: url, requirement_level: optional, classification: public}
+  - {field_id: LINK_IBAN, label_ar: رقم الآيبان, sheet: REPORT_LINKS, owner_role: FINANCE, type: reference, requirement_level: conditional, condition: "LINK_TYPE = donation_account", classification: public, related_rules: [REP-004]}
 
   # ═══ EVIDENCE (table) ═══
   - {field_id: EVIDENCE_ID, label_ar: معرّف المرجع, sheet: EVIDENCE, owner_role: ANY, type: reference, key: true, related_rules: [FIN-012, GOV-002, GOV-003], note_ar: "حصاد يتحقق من وجود المرجع وربطه بالحقول فقط، لا من المستند نفسه ولا من صحته"}
@@ -566,6 +621,38 @@ decisions:
       hijridate 2.7.0 (MIT، بلا اعتماديات)، تقويم أم القرى من 1343 إلى 1500هـ. طابقت تاريخي نشر أم القرى في السجل
       (1447-08-18 = 2026-02-06، و1447-08-24 = 2026-02-12). خارج النطاق ← structurally_rejected.
     needs_approval: false
+  - id: D-27
+    title_ar: محتوى التقرير السنوي في القالب
+    text_ar: >-
+      إنتاج التقرير دخل v1.0 بقرار علي (2026-12-29)، فأُضيف محتواه قبل بناء القالب: REPORT_FORM وREPORT_STATS وREPORT_LINKS،
+      ووصف البرامج ونوعها وصورها. كله اختياري: القسم الفارغ يُحذف من التقرير ويُذكر للمستخدم، ولا يُملأ بنص مولّد.
+      ترتيب الأقسام في report_sections، وهو تنظيم مقترح لا نموذج رسمي من المركز.
+    needs_approval: true
+
+# ─────────────────────────────────────────────── أقسام التقرير (القسم ٨.٢ من الوثيقة)
+# basis: disclosure = يحمل إفصاحًا توجبه ق م٤٣، editorial = محتوى تحريري اختياري.
+report_sections:
+  - {id: cover,        title_ar: الغلاف,                     basis: editorial,  sources: [ORG_NAME, ORG_REGISTRATION_NO, ORG_REPORT_YEAR, REP_TITLE, REP_LOGO]}
+  - {id: basmala,      title_ar: البسملة,                    basis: editorial,  sources: []}
+  - {id: toc,          title_ar: المحتويات,                  basis: editorial,  sources: []}
+  - {id: king,         title_ar: كلمة خادم الحرمين الشريفين, basis: editorial,  sources: [REP_KING_QUOTE, REP_KING_SOURCE]}
+  - {id: crown_prince, title_ar: كلمة ولي العهد,             basis: editorial,  sources: [REP_CROWN_PRINCE_QUOTE, REP_CROWN_PRINCE_SOURCE]}
+  - {id: honorary,     title_ar: كلمة الرئيس الفخري,         basis: editorial,  sources: [REP_HONORARY_MESSAGE, REP_HONORARY_NAME]}
+  - {id: chair,        title_ar: كلمة رئيس مجلس الإدارة,     basis: editorial,  sources: [REP_CHAIR_MESSAGE, REP_CHAIR_NAME]}
+  - {id: about,        title_ar: نبذة عن الجمعية,            basis: editorial,  sources: [REP_VISION, REP_MISSION, REP_PRINCIPLES, REP_VALUES, REP_GOALS, REP_TARGET_GROUP]}
+  - {id: org_chart,    title_ar: الهيكل التنظيمي,            basis: editorial,  sources: [REP_ORG_CHART]}
+  - {id: board,        title_ar: مجلس الإدارة واللجان والقيادات, basis: disclosure, gov43: [2, 4], sources: [GOV43_02_PEOPLE, GOV43_04_COMMITTEES, GOV43_04_MEMBERS]}
+  - {id: activities,   title_ar: الأنشطة والفروع,            basis: disclosure, gov43: [9], sources: [GOV43_09_ACTIVITIES, GOV43_09_BRANCHES]}
+  - {id: programs,     title_ar: البرامج والمشاريع,          basis: editorial,  sources: [BEN_PROGRAMS], filter: {PRG_KIND: [core]}}
+  - {id: seasonal,     title_ar: المبادرات والبرامج الموسمية, basis: editorial,  sources: [BEN_PROGRAMS], filter: {PRG_KIND: [initiative, seasonal]}}
+  - {id: beneficiaries, title_ar: المستفيدون بالأرقام,       basis: editorial,  sources: [BEN_FORM, BEN_CATEGORIES]}
+  - {id: satisfaction, title_ar: رضا المستفيدين,             basis: editorial,  sources: [REPORT_STATS], filter: {STAT_TYPE: [satisfaction]}}
+  - {id: stats,        title_ar: التطوع والشراكات وإحصاءات أخرى, basis: editorial, sources: [REPORT_STATS], filter: {STAT_TYPE: [volunteering, partnership, other]}}
+  - {id: finance,      title_ar: الأداء المالي,              basis: disclosure, gov43: [10, 11, 13], sources: [FIN_FORM, FIN_HIST, FIN_VARIANCE]}
+  - {id: governance,   title_ar: الحوكمة والإفصاحات,         basis: disclosure, gov43: [1, 5, 6, 7, 8, 12, 14], sources: [GOV43_FORM, REP_GOV_SCORE]}
+  - {id: closing,      title_ar: كلمة أخيرة,                 basis: editorial,  sources: [REP_CLOSING]}
+  - {id: contact,      title_ar: التواصل والحسابات والتراخيص, basis: editorial,  sources: [REPORT_LINKS]}
+  - {id: appendix,     title_ar: ملحق سجل الاجتماعات والحضور, basis: disclosure, gov43: [3, 4], sources: [GOV43_MEETINGS, GOV43_ATTENDANCE]}
 
 # ─────────────────────────────────────────────── متطلبات القالب (تُنفذ في المرحلة ٣)
 template_requirements:
