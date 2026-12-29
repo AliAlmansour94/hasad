@@ -1,5 +1,5 @@
 # حصاد: السجل النظامي
-# المرجع: docs/SPEC_v0.5.md القسم ١١.
+# المرجع: docs/SPEC_v0.6.md القسم ١١.
 # كل ملخص هنا إعادة صياغة لا نسخ. لا يُستخدم التزام حالته غير "verified" في أي حكم أو رسالة للمستخدم.
 
 registry_version: "0.1.0"
@@ -9,8 +9,8 @@ instruments:
   - id: GOV_RULES
     title_ar: قواعد حوكمة الجمعيات والمؤسسات الأهلية
     issued_by_ar: مجلس إدارة المركز الوطني لتنمية القطاع غير الربحي
-    original_decision: {no: "ت/9/1/23", date_hijri: "1444-12-18"}
-    last_amendment: {no: "ق/5/16/25", date_hijri: "1447-06-19"}
+    original_decision: {decision_no: "ت/9/1/23", date_hijri: "1444-12-18"}
+    last_amendment: {decision_no: "ق/5/16/25", date_hijri: "1447-06-19"}
     published: {date_gregorian: "2026-02-12", date_hijri: "1447-08-24"}
     effective: {date_gregorian: "2026-02-12", basis: "ق م٤٧: نافذة من تاريخ نشرها"}
     alignment_deadline: {date_gregorian: "2026-08-12", basis: "ق م٤٤/٢: الجمعيات القائمة قبل النفاذ تواءم أوضاعها خلال ستة أشهر من النشر"}
@@ -21,12 +21,12 @@ instruments:
   - id: EXEC_REG
     title_ar: اللائحة التنفيذية لنظام الجمعيات والمؤسسات الأهلية
     issued_by_ar: مجلس إدارة المركز الوطني لتنمية القطاع غير الربحي
-    original_decision: {no: "ق/2/1/2022", date_hijri: "1444-03-22"}
+    original_decision: {decision_no: "ق/2/1/2022", date_hijri: "1444-03-22"}
     amendments:
-      - {no: "1/ت/2/23", date_hijri: "1444-06-10"}
-      - {no: "ق/5/8/2023", date_hijri: "1445-03-19"}
-      - {no: "ق/4/16/25", date_hijri: "1447-06-19"}
-      - {no: "ت/1/27/26", date_hijri: "1447-07-26"}
+      - {decision_no: "1/ت/2/23", date_hijri: "1444-06-10"}
+      - {decision_no: "ق/5/8/2023", date_hijri: "1445-03-19"}
+      - {decision_no: "ق/4/16/25", date_hijri: "1447-06-19"}
+      - {decision_no: "ت/1/27/26", date_hijri: "1447-07-26"}
     published: {date_gregorian: "2026-02-06", date_hijri: "1447-08-18"}
     effective: {date_gregorian: "2026-05-07", basis: "ل م١٢٩: يُعمل بها بعد تسعين يومًا من نشرها"}
     alignment_deadline: {date_gregorian: "2027-02-06", basis: "ل م١٢٧/٣: الجمعيات القائمة قبل النفاذ تواءم أوضاعها خلال سنة من النشر"}
@@ -169,7 +169,7 @@ obligations:
     summary_ar: يشترط لصحة اجتماع اللجنة حضور أغلبية أعضائها، ولا يجوز لعضو اللجنة توكيل غيره في الحضور أو التصويت.
     applies_to: [association, foundation]
     level: binding
-    used_by: [ATT_STATUS (الإنابة مرفوضة في اجتماعات اللجان)]
+    used_by: [ATT_STATUS, GOV-009]
     last_verified: "2026-12-12"
     verified_by: Claude Code (قراءة النص الكامل من source_url)
     status: verified
