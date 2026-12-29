@@ -28,7 +28,7 @@
 ثبّت لي سكيل «حصاد» من https://github.com/AliAlmansour94/hasad
 1. نزّل https://github.com/AliAlmansour94/hasad/releases/latest/download/hasad.skill (ملف zip) وفك ضغطه.
 2. انسخ مجلد hasad إلى ~/.claude/skills/ (وفي ويندوز C:\Users\<اسمي>\.claude\skills\).
-3. تأكد أن Python 3.10 أو أحدث مثبت، ثم: python -m pip install -r ~/.claude/skills/hasad/requirements.txt
+3. تأكد أن Python 3.11 أو أحدث مثبت، ثم: python -m pip install -r ~/.claude/skills/hasad/requirements.txt
 4. قل لي: أعد تشغيل Claude Code واكتب /hasad
 ```
 
@@ -40,7 +40,7 @@
 
 ## التشغيل بلا Claude: الفحص
 
-يحتاج Python 3.10 أو أحدث.
+يحتاج Python 3.11 أو أحدث.
 
 </div>
 
