@@ -2,8 +2,8 @@
 # المرجع: docs/SPEC_v0.7.md الأقسام ٤ و٥. القالب يُولَّد من هذا الملف (المرحلة ٣)، والمحرك يقرؤه (المرحلة ٤).
 # legal_ref يشير إلى معرّف في legal_registry.yaml. related_rules تشير إلى معرّفات القسم ٦ من الوثيقة (تُبنى في المرحلة ٢).
 
-schema_version: "0.3.0"
-template_version: "0.3.0"
+schema_version: "0.4.0"
+template_version: "0.4.0"
 spec_version: "v0.7"
 registry_file: legal_registry.yaml
 
@@ -75,7 +75,6 @@ types:
   yes_no:         {excel: list,   pii_contact: false, pii_id: false}
   reference:      {excel: string, pii_contact: true,  pii_id: false}   # مرجع مستند أو رقم قيد أو معرّف صف
   reference_list: {excel: string, pii_contact: true,  pii_id: false, separator: "،"}
-  field_id_list:  {excel: string, pii_contact: true,  pii_id: false, separator: "،"}
   url:            {excel: string, pii_contact: true,  pii_id: false}
   asset_ref:      {excel: string, pii_contact: true,  pii_id: false}   # اسم ملف داخل مجلد الأصول، بلا مسار
   asset_ref_list: {excel: string, pii_contact: true,  pii_id: false, separator: "،"}
@@ -224,20 +223,20 @@ fields:
 
   # ═══ GOV43_ATTENDANCE (table) ═══
   - {field_id: ATT_MTG_ID, label_ar: معرّف الاجتماع, sheet: GOV43_ATTENDANCE, owner_role: GOV_SEC, type: reference, key: true, foreign_key: MTG_ID}
-  - {field_id: ATT_PERSON_NAME, label_ar: اسم العضو, sheet: GOV43_ATTENDANCE, owner_role: GOV_SEC, type: person_name, key: true, requirement_level: regulatory, legal_ref: R-GOV-43, classification: personal-disclosure, related_rules: [GOV43-003, GOV43-004, XSH-003]}
+  - {field_id: ATT_PERSON_NAME, label_ar: اسم العضو, sheet: GOV43_ATTENDANCE, owner_role: GOV_SEC, type: person_name, key: true, requirement_level: regulatory, legal_ref: R-GOV-43, classification: personal-disclosure, related_rules: [GOV43-003, GOV43-004, XSH-003], suggest_from: G02_PERSON_NAME}
   - {field_id: ATT_STATUS, label_ar: الحضور, sheet: GOV43_ATTENDANCE, owner_role: GOV_SEC, type: enum, enum: attendance, requirement_level: regulatory, legal_ref: R-GOV-43, related_rules: [GOV-009, GOV43-003, GOV43-004], invalid_when: {rule: GOV-009, condition: "MTG_BODY = committee (عبر ATT_MTG_ID)", values: [proxy], severity: error/high, legal_ref: R-GOV-27-1, message_ar: "قواعد الحوكمة (ق م٢٧/١) لا تجيز الإنابة في اجتماعات اللجان"}}
 
   # ═══ GOV43_04_COMMITTEES / MEMBERS (table) ═══
   - {field_id: COM_ID, label_ar: معرّف اللجنة, sheet: GOV43_04_COMMITTEES, owner_role: GOV_SEC, type: reference, key: true}
   - {field_id: COM_NAME, label_ar: اسم اللجنة, sheet: GOV43_04_COMMITTEES, owner_role: GOV_SEC, type: text, requirement_level: regulatory, legal_ref: R-GOV-43, classification: public, related_rules: [GOV43-004]}
-  - {field_id: COM_CHAIR_NAME, label_ar: رئيس اللجنة, sheet: GOV43_04_COMMITTEES, owner_role: GOV_SEC, type: person_name, requirement_level: regulatory, legal_ref: R-GOV-43, classification: personal-disclosure, related_rules: [GOV43-004, XSH-003]}
+  - {field_id: COM_CHAIR_NAME, label_ar: رئيس اللجنة, sheet: GOV43_04_COMMITTEES, owner_role: GOV_SEC, type: person_name, requirement_level: regulatory, legal_ref: R-GOV-43, classification: personal-disclosure, related_rules: [GOV43-004, XSH-003], suggest_from: G02_PERSON_NAME}
   - {field_id: COM_DECLARED_COUNT, label_ar: عدد اجتماعات اللجنة المنعقدة في السنة, sheet: GOV43_04_COMMITTEES, owner_role: GOV_SEC, type: integer, allowed_range: [0, 365], requirement_level: regulatory, legal_ref: R-GOV-43, related_rules: [GOV43-004, GOV-005], note_ar: "صفر مقبول لأنه تصريح"}
   - {field_id: COMM_COM_ID, label_ar: اللجنة, sheet: GOV43_04_MEMBERS, owner_role: GOV_SEC, type: reference, key: true, foreign_key: COM_ID}
-  - {field_id: COMM_PERSON_NAME, label_ar: اسم العضو, sheet: GOV43_04_MEMBERS, owner_role: GOV_SEC, type: person_name, key: true, requirement_level: regulatory, legal_ref: R-GOV-43, classification: personal-disclosure, related_rules: [GOV43-004, XSH-003]}
+  - {field_id: COMM_PERSON_NAME, label_ar: اسم العضو, sheet: GOV43_04_MEMBERS, owner_role: GOV_SEC, type: person_name, key: true, requirement_level: regulatory, legal_ref: R-GOV-43, classification: personal-disclosure, related_rules: [GOV43-004, XSH-003], suggest_from: G02_PERSON_NAME}
 
   # ═══ GOV43_06_REMUNERATION (table) ═══
   - {field_id: REM_ROLE, label_ar: الصفة, sheet: GOV43_06_REMUNERATION, owner_role: FINANCE, type: enum, enum: remuneration_role, requirement_level: regulatory, legal_ref: R-GOV-43, related_rules: [GOV43-006], note_ar: "أعضاء المجلس واللجان فقط، لا رواتب موظفين"}
-  - {field_id: REM_PERSON_NAME, label_ar: الاسم (اختياري), sheet: GOV43_06_REMUNERATION, owner_role: FINANCE, type: person_name, requirement_level: optional, classification: personal-disclosure, warning_ar: "ما تدخله هنا معدّ للتقرير السنوي المعلن. النص يطلب سياسة المكافآت وتفاصيل مكافآت أعضاء المجلس واللجان. راجع قبل النشر مستوى التفصيل الذي تفصح عنه."}
+  - {field_id: REM_PERSON_NAME, label_ar: الاسم (اختياري), sheet: GOV43_06_REMUNERATION, owner_role: FINANCE, type: person_name, requirement_level: optional, classification: personal-disclosure, warning_ar: "ما تدخله هنا معدّ للتقرير السنوي المعلن. النص يطلب سياسة المكافآت وتفاصيل مكافآت أعضاء المجلس واللجان. راجع قبل النشر مستوى التفصيل الذي تفصح عنه.", suggest_from: G02_PERSON_NAME}
   - {field_id: REM_TYPE, label_ar: نوع المكافأة, sheet: GOV43_06_REMUNERATION, owner_role: FINANCE, type: text, requirement_level: regulatory, legal_ref: R-GOV-43, related_rules: [GOV43-006]}
   - {field_id: REM_AMOUNT, label_ar: المبلغ, sheet: GOV43_06_REMUNERATION, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, allowed_range: [0, null], requirement_level: regulatory, legal_ref: R-GOV-43, related_rules: [GOV43-006, GOV-007]}
   - {field_id: REM_PAYMENT_DATE, label_ar: تاريخ الصرف, sheet: GOV43_06_REMUNERATION, owner_role: FINANCE, type: date, requirement_level: optional}
@@ -351,9 +350,9 @@ fields:
   - {field_id: FIN_REV_TOTAL, label_ar: إجمالي الإيرادات, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-002, FIN-004, FIN-005, FIN-011, XSH-004]}
   - {field_id: FIN_EXP_TOTAL, label_ar: إجمالي المصروفات, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-002, FIN-004, FIN-005, FIN-011, XSH-004]}
   - {field_id: FIN_NET_RESULT, label_ar: صافي النتيجة, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-002, FIN-005, FIN-011, XSH-004], note_ar: "قد يكون سالبًا"}
-  - {field_id: FIN_TOTAL_ASSETS, label_ar: إجمالي الأصول, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, allowed_range: [0, null], status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-002, FIN-004, FIN-011]}
-  - {field_id: FIN_TOTAL_LIABILITIES, label_ar: إجمالي الالتزامات, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, allowed_range: [0, null], status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-002, FIN-004, FIN-011]}
-  - {field_id: FIN_NET_ASSETS, label_ar: صافي الأصول, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-002, FIN-004, FIN-011]}
+  - {field_id: FIN_TOTAL_ASSETS, label_ar: إجمالي الأصول, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, allowed_range: [0, null], status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-015, FIN-002, FIN-004, FIN-011]}
+  - {field_id: FIN_TOTAL_LIABILITIES, label_ar: إجمالي الالتزامات, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, allowed_range: [0, null], status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-015, FIN-002, FIN-004, FIN-011]}
+  - {field_id: FIN_NET_ASSETS, label_ar: صافي الأصول, sheet: FIN_FORM, owner_role: FINANCE, type: currency, unit: ORG_CURRENCY, precision: 0.01, status_column: true, allowed_statuses: [available, zero, unavailable, under_review], classification: public, related_rules: [FIN-015, FIN-002, FIN-004, FIN-011]}
   - {field_id: FIN_CENTER_SUBMISSION_STATUS, label_ar: تزويد المركز بالحساب الختامي, sheet: FIN_FORM, owner_role: FINANCE, type: enum, enum: milestone_status, legal_ref: R-REG-115-3, related_rules: [GOV-008], note_ar: "info فقط يحيل لحوكمة، بلا حكم امتثال"}
   - {field_id: FIN_CENTER_SUBMISSION_DATE, label_ar: تاريخ التزويد, sheet: FIN_FORM, owner_role: FINANCE, type: date, requirement_level: conditional, condition: "FIN_CENTER_SUBMISSION_STATUS = done", related_rules: [GOV-008]}
   - {field_id: FIN_CENTER_SUBMISSION_REF, label_ar: مرجع دليل التزويد, sheet: FIN_FORM, owner_role: FINANCE, type: reference, requirement_level: conditional, condition: "FIN_CENTER_SUBMISSION_STATUS = done", related_rules: [GOV-003], foreign_key: EVIDENCE_ID}
@@ -445,7 +444,6 @@ fields:
   - {field_id: EVIDENCE_TITLE, label_ar: العنوان, sheet: EVIDENCE, owner_role: ANY, type: text}
   - {field_id: EVIDENCE_DATE, label_ar: التاريخ, sheet: EVIDENCE, owner_role: ANY, type: date}
   - {field_id: EVIDENCE_OWNER_ROLE, label_ar: الدور المسؤول, sheet: EVIDENCE, owner_role: ANY, type: enum, enum: roles}
-  - {field_id: EVIDENCE_PROVES_FIELDS, label_ar: الحقول التي يثبتها, sheet: EVIDENCE, owner_role: ANY, type: field_id_list, related_rules: [GOV-003, FIN-012]}
   - {field_id: EVIDENCE_LOCATION_NOTE, label_ar: مكان الحفظ داخل الجمعية, sheet: EVIDENCE, owner_role: ANY, type: text, requirement_level: optional, note_ar: "وصف فقط. المستند نفسه لا يُرفع ولا يُقرأ"}
 
   # ═══ SYSTEM (very hidden) ═══
@@ -540,7 +538,7 @@ decisions:
     title_ar: فحص البيانات الشخصية حسب النوع
     text_ar: >-
       الجوال والبريد (PII-001) يُفحصان في كل حقل نصي، بما فيها person_name وreference والروابط. نمط رقم الهوية (PII-001b)
-      لا يُفحص في reference وreference_list وfield_id_list وurl، لأن أرقام القيود والمعرّفات تشبهه. person_name تصنيفه personal-disclosure.
+      لا يُفحص في reference وreference_list وurl، لأن أرقام القيود والمعرّفات تشبهه. person_name تصنيفه personal-disclosure.
     needs_approval: false
     revised: {date: "2026-12-12", by: المراجعة المستقلة}
   - id: D-13
@@ -628,6 +626,17 @@ decisions:
       ووصف البرامج ونوعها وصورها. كله اختياري: القسم الفارغ يُحذف من التقرير ويُذكر للمستخدم، ولا يُملأ بنص مولّد.
       ترتيب الأقسام في report_sections، وهو تنظيم مقترح لا نموذج رسمي من المركز.
     needs_approval: true
+  - id: D-28
+    title_ar: حذف «الحقول التي يثبتها» من سجل مراجع الأدلة
+    text_ar: >-
+      كان الموظف يكتب معرّفات حقول تقنية، وهو مكرر: كل حقل دليل يشير أصلًا إلى EVIDENCE_ID، والمحرك يستنتج العكس.
+    needs_approval: false
+  - id: D-29
+    title_ar: أسماء الأشخاص من قائمة
+    text_ar: >-
+      suggest_from: الأسماء في الحضور واللجان والمكافآت تُقترح من ورقة المجلس واللجان والقيادات، وتُقبل كتابة غيرها (XSH-003 تنبه).
+      يقلل اختلاف كتابة الاسم الواحد.
+    needs_approval: false
 
 # ─────────────────────────────────────────────── أقسام التقرير (القسم ٨.٢ من الوثيقة)
 # basis: disclosure = يحمل إفصاحًا توجبه ق م٤٣، editorial = محتوى تحريري اختياري.

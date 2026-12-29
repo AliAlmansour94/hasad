@@ -1,0 +1,166 @@
+# جمعية وهمية سليمة تمامًا: كل القواعد pass أو not_applicable. لا تشبه جمعية حقيقية.
+# القيم مفاتيح التعدادات في القاموس. الحقول غير المذكورة فارغة.
+settings: {materiality_threshold_pct: 10, privacy_threshold: 5}
+assets: [logo.png]
+calendar_default: gregorian
+form:
+  ORG_NAME: جمعية المثال الأهلية
+  ORG_REGISTRATION_NO: "0000"
+  ORG_LEGAL_FORM: association
+  ORG_LICENSE_DATE: 2018-03-01
+  ORG_CURRENCY: SAR
+  ORG_REPORT_YEAR: "2025"
+  ORG_HEADQUARTERS_CITY: مدينة المثال
+  GOV43_01_EXISTS: "no"
+  GOV43_03_DECLARED_COUNT: 4
+  GOV43_04_NO_COMMITTEES: "no"
+  GOV43_05_EXISTS: "yes"
+  GOV43_05_SCOPE: المجلس واللجان
+  GOV43_05_METHOD: استبانة تقييم ذاتي سنوية
+  GOV43_05_DATE: 2025-12-10
+  GOV43_05_EVIDENCE_REF: E-06
+  GOV43_06_POLICY_EXISTS: "yes"
+  GOV43_06_POLICY_REF: E-05
+  GOV43_06_PAID_EXISTS: "no"
+  GOV43_07_EXISTS: "no"
+  GOV43_08_EXISTS: "yes"
+  GOV43_09_BRANCHES_EXIST: "yes"
+  GOV43_11_EXISTS: "yes"
+  GOV43_12_EXISTS: "no"
+  GOV43_14_EXISTS: "no"
+  BEN_UNIQUE_DEFINITION: default
+  BEN_SERVICE_DEFINITION: جلسة أو دورة مسجلة في النظام
+  BEN_COUNTING_PERIOD: "2025"
+  BEN_DEDUP_METHOD: automated
+  BEN_COUNTING_OWNER: إدارة البرامج
+  BEN_UNIQUE_TOTAL: 320
+  BEN_MALE_TOTAL: 170
+  BEN_FEMALE_TOTAL: 150
+  BEN_UNSPECIFIED_TOTAL: 0
+  BEN_SERVICE_TOTAL: 1900
+  BEN_VISIT_TOTAL: 2400
+  BEN_TOTAL_SOURCE_REF: E-06
+  FIN_YEAR: "2025"
+  FIN_STATEMENT_STATUS: audited
+  FIN_AUDITOR_NAME: مكتب المثال للمراجعة
+  FIN_AUDIT_REPORT_DATE: 2026-02-15
+  FIN_AUDIT_OPINION: unmodified
+  FIN_AUDIT_RESERVATION: "no"
+  FIN_AUDIT_REPORT_REF: E-02
+  FIN_GA_APPROVAL_STATUS: done
+  FIN_GA_APPROVAL_DATE: 2026-03-10
+  FIN_GA_APPROVAL_REF: E-04
+  FIN_STATEMENT_SOURCE: statements
+  FIN_STATEMENT_DOCUMENT: E-01
+  FIN_NET_BASIS_ALLOWS: "yes"
+  FIN_REV_TOTAL: 5000000
+  FIN_EXP_TOTAL: 4500000
+  FIN_NET_RESULT: 500000
+  FIN_TOTAL_ASSETS: 3000000
+  FIN_TOTAL_LIABILITIES: 500000
+  FIN_NET_ASSETS: 2500000
+  FIN_CENTER_SUBMISSION_STATUS: done
+  FIN_CENTER_SUBMISSION_DATE: 2026-03-20
+  FIN_CENTER_SUBMISSION_REF: E-06
+  FIN_PUBLICATION_STATUS: not_due
+tables:
+  ORG_FISCAL_YEARS:
+    cols: [FY_ID, FY_START, FY_END, FY_TYPE, FY_BASIS]
+    rows:
+      - ["2021", 2021-01-01, 2021-12-31, regular, reg_115]
+      - ["2022", 2022-01-01, 2022-12-31, regular, reg_115]
+      - ["2023", 2023-01-01, 2023-12-31, regular, reg_115]
+      - ["2024", 2024-01-01, 2024-12-31, regular, reg_115]
+      - ["2025", 2025-01-01, 2025-12-31, regular, reg_115]
+  ROLE_MAP:
+    cols: [ROLE_ID, ROLE_DEPARTMENT]
+    rows: [[EXEC, المدير التنفيذي], [GOV_SEC, الحوكمة], [PROGRAMS, البرامج], [FINANCE, المالية]]
+  GOV43_02_PEOPLE:
+    cols: [G02_PERSON_NAME, G02_ROLE, G02_COMMITTEE, G02_CURRENT_POSITIONS, G02_PREVIOUS_POSITIONS, G02_QUALIFICATIONS, G02_EXPERIENCE]
+    rows:
+      - [العضو الأول, board_chair, null, رجل أعمال, مدير عام, بكالوريوس, عشرون سنة]
+      - [العضو الثاني, board_member, null, مستشار, محاسب, ماجستير, خمس عشرة سنة]
+      - [العضو الثالث, committee_member, C-1, مراجع, محاسب, بكالوريوس, عشر سنوات]
+      - [المدير التنفيذي, leadership, null, مدير تنفيذي, مدير برامج, ماجستير, اثنتا عشرة سنة]
+  GOV43_MEETINGS:
+    cols: [MTG_ID, MTG_BODY, MTG_COMMITTEE_ID, MTG_DATE, MTG_HELD_STATUS, MTG_MINUTES_REF]
+    rows:
+      - [M-1, board, null, 2025-02-10, held, E-03]
+      - [M-2, board, null, 2025-05-12, held, E-03]
+      - [M-3, board, null, 2025-08-11, held, E-03]
+      - [M-4, board, null, 2025-11-10, held, E-03]
+      - [M-5, committee, C-1, 2025-03-05, held, E-03]
+  GOV43_ATTENDANCE:
+    cols: [ATT_MTG_ID, ATT_PERSON_NAME, ATT_STATUS]
+    rows:
+      - [M-1, العضو الأول, present]
+      - [M-1, العضو الثاني, present]
+      - [M-2, العضو الأول, present]
+      - [M-2, العضو الثاني, excused]
+      - [M-3, العضو الأول, present]
+      - [M-3, العضو الثاني, present]
+      - [M-4, العضو الأول, present]
+      - [M-4, العضو الثاني, present]
+      - [M-5, العضو الثاني, present]
+      - [M-5, العضو الثالث, present]
+  GOV43_04_COMMITTEES:
+    cols: [COM_ID, COM_NAME, COM_CHAIR_NAME, COM_DECLARED_COUNT]
+    rows: [[C-1, لجنة المراجعة, العضو الثاني, 1]]
+  GOV43_04_MEMBERS:
+    cols: [COMM_COM_ID, COMM_PERSON_NAME]
+    rows: [[C-1, العضو الثاني], [C-1, العضو الثالث]]
+  GOV43_08_GA_MEETINGS:
+    cols: [GA_MTG_ID, GA_MTG_DATE, GA_MTG_HELD_STATUS, GA_MTG_DECISION_COUNT, GA_MTG_MINUTES_REF]
+    rows: [[GA-1, 2025-04-15, held, 1, E-04]]
+  GOV43_08_DECISIONS:
+    cols: [GA_DEC_MTG_ID, GA_DEC_ID, GA_DEC_TEXT, GA_DEC_STATUS]
+    rows: [[GA-1, "1", إقرار القوائم المالية, final]]
+  GOV43_09_ACTIVITIES:
+    cols: [ACT_ID, ACT_NAME, ACT_DESCRIPTION, ACT_STATUS]
+    rows: [[A-1, التدريب, دورات تأهيل للمستفيدين, active]]
+  GOV43_09_BRANCHES:
+    cols: [BR_ID, BR_NAME, BR_LOCATION, BR_STATUS]
+    rows: [[B-1, الفرع الشمالي, حي المثال, active], [B-2, الفرع الجنوبي, حي النموذج, active]]
+  BEN_CATEGORIES:
+    cols: [CAT_ID, CAT_GROUP, CAT_TYPE, CAT_NAME, CAT_COUNT, CAT_IS_EXHAUSTIVE, CAT_IS_EXCLUSIVE]
+    rows:
+      - [K-1, العمر, age, أقل من ١٨, 120, "yes", "yes"]
+      - [K-2, العمر, age, ١٨ فأكثر, 200, "yes", "yes"]
+      - [K-3, المنطقة, region, الحي الشمالي, 100, "no", "yes"]
+      - [K-4, المنطقة, region, الحي الجنوبي, 90, "no", "yes"]
+      - [K-5, نوع الخدمة, service_type, تدريب, 250, "yes", "no"]
+      - [K-6, نوع الخدمة, service_type, إرشاد, 180, "yes", "no"]
+  BEN_PROGRAMS:
+    cols: [PRG_ID, PRG_NAME, PRG_KIND, PRG_UNIQUE, PRG_SERVICE_COUNT, PRG_PERIOD_START, PRG_PERIOD_END, PRG_SCOPE, PRG_SAME_DEFINITION]
+    rows:
+      - [P-1, برنامج التدريب, core, 200, 1100, 2025-01-01, 2025-12-31, whole, "yes"]
+      - [P-2, برنامج الإرشاد, core, 180, 800, 2025-01-01, 2025-12-31, whole, "yes"]
+  FIN_ITEMS:
+    cols: [FIN_ITEM_ID, FIN_ITEM_NAME, FIN_ITEM_YEAR, FIN_ITEM_SCOPE, FIN_ITEM_BRANCH_ID, FIN_ITEM_CURRENCY, FIN_ITEM_CATEGORY, FIN_ITEM_PARENT_TOTAL, FIN_ITEM_VALUE, FIN_ITEM_SOURCE_REF, FIN_ITEM_AUDIT_STATUS]
+    rows:
+      - [R-1, تبرعات, "2025", whole, null, SAR, revenue, FIN_REV_TOTAL, 3000000, إيضاح 5, audited]
+      - [R-2, منح, "2025", whole, null, SAR, revenue, FIN_REV_TOTAL, 2000000, إيضاح 6, audited]
+      - [X-1, رواتب, "2025", whole, null, SAR, expense, FIN_EXP_TOTAL, 2500000, إيضاح 8, audited]
+      - [X-2, برامج, "2025", whole, null, SAR, expense, FIN_EXP_TOTAL, 2000000, إيضاح 9, audited]
+      - [X-1, رواتب, "2025", branch, B-1, SAR, expense, null, 600000, إيضاح 8, audited]
+      - [X-1, رواتب, "2025", branch, B-2, SAR, expense, null, 600000, إيضاح 8, audited]
+  FIN_HIST:
+    cols: [FIN_HIST_YEAR, FIN_HIST_REVENUE, FIN_HIST_EXPENSES, FIN_HIST_NET_RESULT, FIN_HIST_SOURCE_TYPE, FIN_HIST_SOURCE_REF]
+    rows:
+      - ["2021", 4000000, 3800000, 200000, audited, E-01]
+      - ["2022", 4300000, 4050000, 250000, audited, E-01]
+      - ["2023", 4500000, 4200000, 300000, audited, E-01]
+      - ["2024", 4800000, 4400000, 400000, audited, E-01]
+      - ["2025", 5000000, 4500000, 500000, audited, E-01]
+  FIN_VARIANCE:
+    cols: [FIN_VAR_TOTAL, FIN_VAR_CURRENT, FIN_VAR_PREVIOUS, FIN_VAR_EXPLANATION, FIN_VAR_EVIDENCE_REF]
+    rows: [[FIN_NET_RESULT, 500000, 400000, زيادة المنح مع ثبات المصروفات الإدارية, E-01]]
+  EVIDENCE:
+    cols: [EVIDENCE_ID, EVIDENCE_TYPE, EVIDENCE_TITLE, EVIDENCE_DATE, EVIDENCE_OWNER_ROLE]
+    rows:
+      - [E-01, statements, القوائم المالية 2025, 2026-02-15, FINANCE]
+      - [E-02, auditor_report, تقرير المراجع 2025, 2026-02-15, FINANCE]
+      - [E-03, minutes, سجل محاضر 2025, 2025-12-31, GOV_SEC]
+      - [E-04, minutes, محضر الجمعية العمومية, 2025-04-15, GOV_SEC]
+      - [E-05, policy, سياسة المكافآت, 2024-06-01, GOV_SEC]
+      - [E-06, other, ملف مؤشرات 2025, 2026-01-10, EXEC]
