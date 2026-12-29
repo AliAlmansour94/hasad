@@ -1,0 +1,3 @@
+# ما يدخل shareable.json فقط (القسم ٣.١). كل ما لم يُذكر هنا لا يُمرر.
+finding: [finding_id, rule_id, title_ar, action_ar, class, severity, result, kind, field_ids, owner_role, sheet, cells, numbers]
+numbers: [total, sum, diff, expected, declared, found, required, pct]

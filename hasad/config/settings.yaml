@@ -1,0 +1,8 @@
+# إعدادات الفحص (القسم ٩ من الوثيقة). كل قيمة تُسجل في audit_manifest.json.
+privacy_threshold: 5              # الحد الأدنى 3
+materiality_threshold_pct: null   # النسبة التي تعدّها الجمعية فرقًا جوهريًا. بدونها لا تُفحص الفروقات
+materiality_threshold_abs: null   # مبلغ بالريال، اختياري، يُشترط مع النسبة
+max_file_mb: 25
+max_sheets: 40
+max_cells: 500000
+reviewer_roles: []                # فارغة = لا تقييد على من يغلق التنبيه

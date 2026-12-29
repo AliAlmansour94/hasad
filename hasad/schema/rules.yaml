@@ -88,7 +88,7 @@ rules:
   - {rule_id: XSH-001, class: error, severity: high, title_ar: تصريح يناقض الجدول, check: declaration_vs_rows, message_ar: "{reason}", action_ar: "صحح الإجابة أو احذف الصفوف."}
   - {rule_id: XSH-002, class: error, severity: critical, title_ar: سنة واحدة في كل الأوراق, check: same_year, params: {fields: [ORG_REPORT_YEAR, FIN_YEAR, BEN_COUNTING_PERIOD]}, message_ar: "سنة التقرير {a}، وسنة «{field}» {b}.", action_ar: "وحّد السنة في الأوراق الثلاث."}
   - {rule_id: XSH-003, class: warning, severity: medium, title_ar: الأسماء مسجلة في قائمة الأعضاء, check: names_in_people, params: {fields: [ATT_PERSON_NAME, COM_CHAIR_NAME, COMM_PERSON_NAME], source: G02_PERSON_NAME}, message_ar: "اسم في {cell} غير موجود في ورقة المجلس واللجان والقيادات.", action_ar: "أضفه هناك، أو وحّد كتابة الاسم."}
-  - {rule_id: XSH-004, class: error, severity: high, title_ar: أرقام السنة متطابقة بين الأوراق, check: history_matches_statements, tolerance_ref: rounding_tolerance, message_ar: "«{item}» لسنة {year}: {a} في ورقة، و{b} في أخرى.", action_ar: "اعتمد الرقم الصحيح من القوائم المالية في الورقتين."}
+  - {rule_id: XSH-004, class: error, severity: high, title_ar: أرقام السنة متطابقة بين الأوراق, check: history_matches_statements, tolerance_ref: rounding_tolerance, message_ar: "«{item}» لسنة {year}: {a} في ورقة «{sa}»، و{b} في ورقة «{sb}».", action_ar: "اعتمد الرقم الصحيح من القوائم المالية في الورقتين."}
 
   # ═══ PII ═══
   - {rule_id: PII-001, class: error, severity: critical, title_ar: جوال أو بريد إلكتروني, check: pii_contact, message_ar: "في {cell} ما يشبه رقم جوال أو بريدًا إلكترونيًا. لم تُنسخ القيمة هنا.", action_ar: "احذفه من الخلية. التقرير السنوي لا يحتاجه."}
